@@ -33,7 +33,7 @@ To do that, it is very important to recap what we have done in the previous sect
 
 :construction: add image to clarify
 
-2. Add the macros *ROS_IP*, *ROSMASTER_URI* and *ROS_HOSTNAME* into the ~/.bashrc or ~/.zshrc, depending on the shell that you are using in each machine. We suggest you to use the same shell, no matter which of them, just to avoid future problems with the shell installation scripts and so. As it was said before, with *multimaster* each machine is independent and they have their own roscore, so the IP that will appear in each machine is their corresponding one (and we suggest you to put it explicitly).
+2. Add the macros *ROS_IP*, *ROS_MASTER_URI* and *ROS_HOSTNAME* into the ~/.bashrc or ~/.zshrc, depending on the shell that you are using in each machine. We suggest you to use the same shell, no matter which of them, just to avoid future problems with the shell installation scripts and so. As it was said before, with *multimaster* each machine is independent and they have their own roscore, so the IP that will appear in each machine is their corresponding one (and we suggest you to put it explicitly).
 
 :construction: add image to clarify
 

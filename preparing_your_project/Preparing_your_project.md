@@ -47,7 +47,7 @@ You can try to do either *rosnode list* or *rostopic list* to verify if each mac
 
 Once you have verified that this is working, you can try to launch your project *in simulation* running in the GCS for instance the Gazebo world (the simulation environment itself); and simulate the drones with each on-board machine. If you accomplish this, the communication stuff is ready.
 
-As a debug tool of your project executed in a distributed way and for the communications, what you have done here is a good point. We suggest you to prepare the launch files and shell files that can execute the whole system with one click by using *tmuxinator*, so that you can almost recycle the whole thing for the experimental side. :construction: put example
+As a debug tool of your project executed in a distributed way and for the communications, what you have done here is a good point. We suggest you to prepare the launch files that can execute the whole system with one click by using *tmuxinator* and shell files, so that you can almost recycle the whole thing for the experimental side. :construction: put example
 
 
 [website-ual]: https://github.com/grvcTeam/grvc-ual/

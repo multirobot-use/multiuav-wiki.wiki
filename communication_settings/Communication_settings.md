@@ -27,11 +27,16 @@ It may seem that this does not have any good thing, but if you plan to do a simp
 Nevertheless, we show you down below how to make the setup, and it is as simple as adding to *~/.bashrc* or *~/.zshrc*:
 
 PC1 (running *roscore*, having as IP: *PC1*):
+
 export ROS_IP="*PC1*"
+
 export ROS_MASTER_URI="http://*PC1*:11311/" 
 
+
 PC2 (not running *roscore*, having as IP: *PC2*):
+
 export ROS_IP="*PC2*"
+
 export ROS_MASTER_URI="http://*PC1*:11311/"
 
 :construction: put picture better
@@ -47,9 +52,13 @@ This procedure is not as simple as the other explained in the previous section. 
 Firstly, we have to set the environmental variables up in *~/.bashrc* or *~/.zshrc* which, in this case, as every machine has its own *roscore*, so the setup is the same for each robot:
 
 PCn (running *roscore*, having as IP: *PCn*):
+
 export ROS_IP="*PCn*"
+
 export ROS_MASTER_URI="http://*PCn*:11311/" 
+
 export ROS_HOSTNAME="*PCn*"
+
 
 Secondly, we have to set the network settings **in each machine** for ip forwarding and ignoring the broadcast, see the section 2.1. of [this link][multimaster-tutorial].
 

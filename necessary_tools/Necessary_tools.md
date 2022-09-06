@@ -7,6 +7,8 @@ This is very useful for our purpose here as we plan to develop experiments in re
 
 Here, we leave an [installation tutorial][tmux-installation] with some tips of how to move through this tool. In some cases, the basic knowledge is not enough, so we leave also here the whole [cheatsheet][tmux-cheatsheet] of this tool.
 
+An advantage of the usage of *tmux* to work in a remote computer (via SSH) is that the session is actually being executed in the remote computer, being the screen image just the only thing shared. So when the connection to a remote computer is lost, the tmux session does not die as well and can be recovered without any loss.
+
 ## tmuxinator
 *tmuxinator* is a tool that lets to create a preconfigured tmux session using .yml files. This way, you can prepare the whole system that you plan to launch with no necessity of type everytime the same prompts.
 

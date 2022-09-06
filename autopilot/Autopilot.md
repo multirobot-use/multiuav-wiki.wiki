@@ -11,6 +11,7 @@ In this section, we plan to talk about the autopilot's configuration, from both 
 Configuring the serial communication with the onboard flight computer using **TELEM2** port:
 
 SERIAL2_PROTOCOL = 2 (MAVLink2)
+
 SERIAL2_BAUD = 921 (921600 bauds)
 
 Also, enable data stream over the serial port:

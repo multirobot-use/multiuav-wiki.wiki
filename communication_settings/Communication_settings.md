@@ -24,14 +24,42 @@ As drawbacks:
 
 It may seem that this does not have any good thing, but if you plan to do a simple communication between two machines this may be a good solution. The problem is, if there is a connection loss, the system which is not running the *roscore* will be over.
 
-Nevertheless, we show you down below how to make the setup, and it is as simple as adding to ~/.bashrc or ~/.zshrc:
+Nevertheless, we show you down below how to make the setup, and it is as simple as adding to *~/.bashrc* or *~/.zshrc*:
 
-PC1 (running roscore, having as IP: *PC1*):
-export ROS_IP=*PC1*
-export ROS_MASTER_URI=http://*PC1*:11311/ 
+PC1 (running *roscore*, having as IP: *PC1*):
+export ROS_IP="*PC1*"
+export ROS_MASTER_URI="http://*PC1*:11311/" 
 
-PC2 (not running roscore, having as IP: *PC2*):
-export ROS_IP=*PC2*
-export ROS_MASTER_URI=http://*PC1*:11311/
+PC2 (not running *roscore*, having as IP: *PC2*):
+export ROS_IP="*PC2*"
+export ROS_MASTER_URI="http://*PC1*:11311/"
 
 :construction: put picture better
+
+To verify if the whole system is working, you can try to use either *rostopic list* or *rosnode list* in order to check if the systems can see the others and try to either to publish or to listen to a topic from the other system.
+
+
+### Multiple roscores
+As mentioned along this wiki, having multiple *roscores* let you keep the multi robot system working even in case of failure of connection or whatever as each system is running its own *roscore* (decentralized architecture); each robot has its own logic computed by itself and, depending on the case, does not need anything to be computed in a remote system. This tool is *multimaster* and, comparing to the unique *roscore* method, this is a more complex one to deal with, but having very rewards regarding the robustness, the data flow rate and the eficiency, among others. As drawback, we can say that understand and running this for the first time may be quite challenging, but not impossible.
+
+This procedure is not as simple as the other explained in the previous section. To make this work, we need several steps to be done:
+
+Firstly, we have to set the environmental variables up in *~/.bashrc* or *~/.zshrc* which, in this case, as every machine has its own *roscore*, so the setup is the same for each robot:
+
+PCn (running *roscore*, having as IP: *PCn*):
+export ROS_IP="*PCn*"
+export ROS_MASTER_URI="http://*PCn*:11311/" 
+export ROS_HOSTNAME="*PCn*"
+
+Secondly, we have to set the network settings **in each machine** for ip forwarding and ignoring the broadcast, see the section 2.1. of [this link][multimaster-tutorial].
+
+As last, we have to prepare a launch file where we can configure the multicast and start the multimaster node itself :construction: add hyperlink. We recommend you to add a namespace when you add the prompt in order to differentiate the different multimaster nodes. So, for launching, you need to do:
+
+PCn:
+- *roscore*
+- roslaunch of multimaster, adding at the end of the prompt __ns:="whatever"
+
+In theory, the launch file should not be touched to make everything working. As it is in the file we showed should be enough to work.
+
+
+[multimaster-tutorial]: http://wiki.ros.org/multimaster_fkie/Tutorials/Setup%20a%20ROS%20master%20synchronization

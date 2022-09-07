@@ -48,6 +48,10 @@ The most important thing here is that, to verify that *UAL* is working, you need
 **IMPORTANT**: you may have some problems with the positioning. We highly recommend you to be echoing the position of each dronein every moment. Sometimes, it may happen that the *home_pose* does not apply correctly. In that case, you can use the service from *UAL* called *set_home* to correct it. You can invoke it by typing *rosservice call /ual/set_home "set_z: false/true"*. In addition, you may have some problems when you move the drone with positioning. You may need to use the [teleop keyboard][ual-teleop-keyboard] from *grvc-ual* to send any new reference of velocity/position because, sometimes, there are remnant references that make the drone fly to nowhere.
 
 
+## Multimaster
+Launching multimaster is done in the same way as we have commented before in :construction: put hyperlink :construction:.
+
+So, to sum up, [here][multimaster-launchfile] is an example of launch file of multimaster.
 
 [realsense-d435]: https://www.intelrealsense.com/depth-camera-d435/
 [realsense-d455]: https://www.intelrealsense.com/depth-camera-d455/
@@ -60,3 +64,4 @@ The most important thing here is that, to verify that *UAL* is working, you need
 [ual-exp-launchfile]: google.com
 [ual-sim-launchfile]: google.com
 [ual-teleop-keyboard]: https://github.com/grvcTeam/grvc-ual/blob/master/ual_teleop/scripts/key_teleop.py
+[multimaster-launchfile]: google.com

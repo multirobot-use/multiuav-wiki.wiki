@@ -28,6 +28,14 @@ Here, we have prepared a [launch file][rtk-launchfile] from *grvc-utils* to get 
 **NOTES**: it is very important to have the parameter :construction: set to *false*. In addition, make sure that the drones that have the RTK receiver antennas receive the corrections.
 
 
+## MAVROS
+*MAVROS* is the one responsible of communicating the messages from UAL to the autopilot (*PX4*/*Ardupilot*) via *MAVLink*. To execute *MAVROS* in real experiments, you have to do several changes comparing to the simulation one.
+
+[Here][mavros-sim-launchfile], we show you an example of *MAVROS* launch file for simulation and right [here][mavros-exp-launchfile] a launch file for real experiments.
+
+Once you execute *MAVROS* in real life, make sure that the nodes exist and the topics are being published. Check out if, at least, the battery topic or the status topic are publishing anything. Then, check if the GPS one is publishing. If this one does not work, check others. If this still happen, there may be a problem with the autopilot configuration that is not retransmitting the topics.
+
+
 
 [realsense-d435]: https://www.intelrealsense.com/depth-camera-d435/
 [realsense-d455]: https://www.intelrealsense.com/depth-camera-d455/
@@ -35,3 +43,5 @@ Here, we have prepared a [launch file][rtk-launchfile] from *grvc-utils* to get 
 [realsense-launchfile]: google.com
 [camera-viewer-launchfile]: google.com
 [rtk-launchfile]: google.com
+[mavros-exp-launchfile]: google.com
+[mavros-sim-launchfile]: google.com

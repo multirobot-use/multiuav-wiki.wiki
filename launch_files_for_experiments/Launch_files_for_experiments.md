@@ -53,6 +53,18 @@ Launching multimaster is done in the same way as we have commented before in :co
 
 So, to sum up, [here][multimaster-launchfile] is an example of launch file of multimaster.
 
+
+## Project itself
+So, now, you have to execute your project itself that you should have tested before on simulation.
+
+## Rosbag recorder
+You will probably want a launch file to record those rosbags that you want. We highly recommend you to record it in the on-board PC, not in the GCS, as you may have more than enough computation for your task on the on-board PC and the data is coming out from that PC so, in case of connection loss, you will keep the whole data in theory.
+
+We leave [here][rosbag-launchfile] an example of rosbag recorder with a launch file.
+
+**NOTE**: to reproduce it once everything is recorded, we suggest you to use RViz first to check that everything is okay and, then, you can analyse the data using *Python* or *MATLAB*, although there are some other ways to get the data, these are the most common.
+
+
 [realsense-d435]: https://www.intelrealsense.com/depth-camera-d435/
 [realsense-d455]: https://www.intelrealsense.com/depth-camera-d455/
 [realsense-github]: https://github.com/IntelRealSense/realsense-ros/

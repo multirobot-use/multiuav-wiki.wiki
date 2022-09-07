@@ -20,6 +20,13 @@ Once you have accomplished this, now you can prepare your own launch file to exe
 These steps were to prepare the launch file for the camera, but you may want in your GCS the camera views of each camera in real time. For that, we have also prepared a [launch file][camera-viewer-launchfile] to use it as support.
 
 
+## RTK antenna
+If you need more accurate positioning, you will need a RTK antenna (transmitter) connected to your GCS (via USB) and a RTK antenna (receiver) connected to each drone, all of this with the sky clear, no ceilings nor anything that can interfere in getting the GPS positions. It is very important to say that the corrections last a while to get fine, so you will need to get the whole thing connected a good time before launching everything in case you need very accurate measurements of the position.
+
+Here, we have prepared a [launch file][rtk-launchfile] from *grvc-utils* to get everything done and, we insist, this has to be launched and the RTK transmitter antenna has to be connected to the GCS. The corrections are sent to a topic called */rtcm_stream*, so in :construction: MAVROS or UAL? :construction: you need to specify the name of the topic of the corrections using the parameter :construction: check.
+
+**NOTES**: it is very important to have the parameter :construction: set to *false*. In addition, make sure that the drones that have the RTK receiver antennas receive the corrections.
+
 
 
 [realsense-d435]: https://www.intelrealsense.com/depth-camera-d435/
@@ -27,3 +34,4 @@ These steps were to prepare the launch file for the camera, but you may want in 
 [realsense-github]: https://github.com/IntelRealSense/realsense-ros/
 [realsense-launchfile]: google.com
 [camera-viewer-launchfile]: google.com
+[rtk-launchfile]: google.com

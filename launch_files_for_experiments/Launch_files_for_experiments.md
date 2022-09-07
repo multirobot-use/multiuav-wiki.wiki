@@ -77,3 +77,4 @@ We leave [here][rosbag-launchfile] an example of rosbag recorder with a launch f
 [ual-sim-launchfile]: google.com
 [ual-teleop-keyboard]: https://github.com/grvcTeam/grvc-ual/blob/master/ual_teleop/scripts/key_teleop.py
 [multimaster-launchfile]: google.com
+[rosbag-launchfile]: google.com

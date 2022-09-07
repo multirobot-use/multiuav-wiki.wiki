@@ -36,6 +36,18 @@ Here, we have prepared a [launch file][rtk-launchfile] from *grvc-utils* to get 
 Once you execute *MAVROS* in real life, make sure that the nodes exist and the topics are being published. Check out if, at least, the battery topic or the status topic are publishing anything. Then, check if the GPS one is publishing. If this one does not work, check others. If this still happen, there may be a problem with the autopilot configuration that is not retransmitting the topics.
 
 
+## UAL
+In case that you are using *UAL*, it happens the same as in *MAVROS*.
+
+[Here][ual-sim-launchfile], we show you an example of *UAL* launch file for simulation and right [here][ual-exp-launchfile] a launch file for real experiments.
+
+There is an important detail in *UAL* and is the *home_pose* param. Once you run *UAL* the drone (wherever is placed) will think it is in *home_pose* position from the start, so be carefully with the position that you give to it. We highly recommend you to try to nail it as much as possible and take into account that this position does not need to be the same as the simulation ones, you need to adapt the real experiment to the real environment.
+
+The most important thing here is that, to verify that *UAL* is working, you need to be launching *MAVROS*. The most important thing of *UAL* system is to give the log of "*UAVx* is ready!". This will happen if UAL receives the GPS information from *MAVROS*.
+
+**IMPORTANT**: you may have some problems with the positioning. We highly recommend you to be echoing the position of each dronein every moment. Sometimes, it may happen that the *home_pose* does not apply correctly. In that case, you can use the service from *UAL* called *set_home* to correct it. You can invoke it by typing *rosservice call /ual/set_home "set_z: false/true"*. In addition, you may have some problems when you move the drone with positioning. You may need to use the [teleop keyboard][ual-teleop-keyboard] from *grvc-ual* to send any new reference of velocity/position because, sometimes, there are remnant references that make the drone fly to nowhere.
+
+
 
 [realsense-d435]: https://www.intelrealsense.com/depth-camera-d435/
 [realsense-d455]: https://www.intelrealsense.com/depth-camera-d455/
@@ -45,3 +57,6 @@ Once you execute *MAVROS* in real life, make sure that the nodes exist and the t
 [rtk-launchfile]: google.com
 [mavros-exp-launchfile]: google.com
 [mavros-sim-launchfile]: google.com
+[ual-exp-launchfile]: google.com
+[ual-sim-launchfile]: google.com
+[ual-teleop-keyboard]: https://github.com/grvcTeam/grvc-ual/blob/master/ual_teleop/scripts/key_teleop.py

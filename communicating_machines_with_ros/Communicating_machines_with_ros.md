@@ -85,3 +85,4 @@ As a debug tool of your project executed in a distributed way and for the commun
 
 
 [multimaster-tutorial]: http://wiki.ros.org/multimaster_fkie/Tutorials/Setup%20a%20ROS%20master%20synchronization
+[website-multimaster]: http://wiki.ros.org/multimaster_fkie

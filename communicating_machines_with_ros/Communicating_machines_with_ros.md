@@ -9,10 +9,10 @@ If you have followed the recommended steps to set everything up, you should have
 
 
 ## Setting the ROS communications
-
 We have verified until now the communications between machines, but not using the ROS framework and making this work might be challenging and you may get stuck several times until you finally understand the steps to do to make it work. As said in the previous section, if you have been following step-by-step this wiki, you may have already faced this problem, so this will not be a rough step for you.
 
 In order to do the communication between different systems running ROS, there are two ways to do it: having a unique *roscore* or having multiple *roscore*.
+
 
 ### Single roscore
 This way to make the communication is focused on simple communications with robust networks that may not need any complexity to set everything up properly, let's say the improvised and quick way to do it.

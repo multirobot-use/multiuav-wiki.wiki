@@ -1,3 +1,5 @@
+[**HOME**](Home) » Communicating machines with ROS
+
 In this section, we plan to cover the multi-robot communication using ROS (with different machines).
 
 ## Previous steps
@@ -9,7 +11,7 @@ We have verified until now the communications between machines, but not using th
 
 In order to do the communication between different systems running ROS, there are two ways to do it: having a unique *roscore* or having multiple *roscore*.
 
-### Unique roscore
+### Single roscore
 This way to make the communication is focused on simple communications with robust networks that may not need any complexity to set everything up properly, let's say the improvised and quick way to do it.
 
 It consists of having a unique *roscore* running, so one machine is running the whole system at first and then the others are running to this *roscore*, depending on it.

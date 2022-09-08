@@ -1,7 +1,7 @@
 [**HOME page**](Home)
 
 - [Introduction](Introduction)
-- [Required materials](Materials_required)
+- [Required materials](Required_materials)
 - [Necessary tools](Necessary_tools)
     * [tmux](https://github.com/grvcTeam/multiuav_wiki/wiki/Necessary_tools#tmux)
     * [tmuxinator](https://github.com/grvcTeam/multiuav_wiki/wiki/Necessary_tools#tmuxinator)

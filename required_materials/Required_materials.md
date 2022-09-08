@@ -1,3 +1,5 @@
+[**HOME**](Home) » Required materials
+
 The essential materials for the setup are the following:
 
 - The platform (UAV team with the autopilot *PX4/Ardupilot*)

@@ -44,11 +44,17 @@ To verify if the whole system is working, you can try to use either *rostopic li
 
 
 ### Multiple roscores
-As mentioned along this wiki, having multiple *roscores* let you keep the multi robot system working even in case of failure of connection or whatever as each system is running its own *roscore* (decentralized architecture); each robot has its own logic computed by itself and, depending on the case, does not need anything to be computed in a remote system. This tool is *multimaster* and, comparing to the unique *roscore* method, this is a more complex one to deal with, but having very rewards regarding the robustness, the data flow rate and the eficiency, among others. As drawback, we can say that understand and running this for the first time may be quite challenging, but not impossible.
+To communicate with the ROS master, the group uses [*multimaster*][website-multimaster], which is a package we have to install: *multimaster_fkie*. Its proposal is to have a master on each machine and the masters will communicate with each other.
+
+Having multiple *roscores* let you keep the multi robot system working even in case of failure of connection or whatever as each system is running its own *roscore* (decentralized architecture); each robot has its own logic computed by itself and, depending on the case, does not need anything to be computed in a remote system. This tool is *multimaster* and, comparing to the unique *roscore* method, this is a more complex one to deal with, but having very rewards regarding the robustness, the data flow rate and the eficiency, among others. As drawback, we can say that understand and running this for the first time may be quite challenging, but not impossible.
 
 This procedure is not as simple as the other explained in the previous section. To make this work, we need several steps to be done:
 
-Firstly, we have to set the environmental variables up in *~/.bashrc* or *~/.zshrc* which, in this case, as every machine has its own *roscore*, so the setup is the same for each robot:
+1. We have to remind that we have already put a static IP for each machine (for the SAME NETWORK) and, now, it is **essential** to make the other machines know with whom each machine is going to be connected. For that, we have to add the IPs of the whole formation in the file */etc/hosts* file (it is very important to open it with *sudo*).
+
+:construction: add image to clarify
+
+2. We have to set the environmental variables up in *~/.bashrc* or *~/.zshrc* depending on the shell that you are using in each machine. We suggest you to use the same shell, no matter which of them, just to avoid future problems with the shell installation scripts and so. As it was said before, with *multimaster* each machine is independent and they have their own roscore, so the IP that will appear in each machine is their corresponding one (and we suggest you to put it explicitly):
 
 PCn (running *roscore*, having as IP: *PCn*):
 
@@ -59,15 +65,23 @@ export ROS_MASTER_URI="http://*PCn*:11311/"
 export ROS_HOSTNAME="*PCn*"
 
 
-Secondly, we have to set the network settings **in each machine** for ip forwarding and ignoring the broadcast, see the section 2.1. of [this link][multimaster-tutorial].
+3. We must set the network settings **in each machine** for ip forwarding and ignoring the broadcast, see the section 2.1. of [this link][multimaster-tutorial].
 
-As last, we have to prepare a launch file where we can configure the multicast and start the multimaster node itself :construction: add hyperlink. We recommend you to add a namespace when you add the prompt in order to differentiate the different multimaster nodes. So, for launching, you need to do:
+As last, we have to prepare a launch file where we can configure the multicast and start the multimaster node itself. We recommend you to add a namespace when you add the prompt in order to differentiate the different multimaster nodes. Also, we suggest you to launch each multimaster with a namespace in order to avoid nodes with the same name that may interfere in the correct functioning of the system, even having node failures. In order to do so, just pust __ns:="*prefix*" at the end of the launch file. So, for launching:
 
 PCn:
 - *roscore*
 - roslaunch of multimaster, adding at the end of the prompt __ns:="whatever"
 
+:construction: put our own multimaster example, including the shell file that executes the previous the environmental variables and set them up to the correct values to allow broadcast and the forwarding; and making reference to [MBZIRC2020][website-mbzirc].
+
 In theory, the launch file should not be touched to make everything working. As it is in the file we showed should be enough to work.
+
+You can try to do either *rosnode list* or *rostopic list* to verify if each machine see the others' nodes, even try to publish on a topic with one machine and try to listen to it in another.
+
+Once you have verified that this is working, you can try to launch your project *in simulation* running in the GCS for instance the Gazebo world (the simulation environment itself); and simulate the drones with each on-board machine. If you accomplish this, the communication stuff is ready.
+
+As a debug tool of your project executed in a distributed way and for the communications, what you have done here is a good point. We suggest you to prepare the launch files that can execute the whole system with one click by using *tmuxinator* and shell files, so that you can almost recycle the whole thing for the experimental side. :construction: put example
 
 
 [multimaster-tutorial]: http://wiki.ros.org/multimaster_fkie/Tutorials/Setup%20a%20ROS%20master%20synchronization

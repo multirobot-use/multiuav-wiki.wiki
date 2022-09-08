@@ -7,6 +7,9 @@ If you have followed the recommended steps to set everything up, you should have
 
 **CAUTION**: if several devices are connected to the network, it may happen that the network is over its limits in terms of bandwidth (saturated), so the connection will not be as finest as desired and, in some cases, it may even don't work. As suggestion, we recommend you to install an app into your mobile phone to verify the network status in terms of density of traffic because you are able to change the channels of the network in case it is necessary.
 
+
+## Setting the ROS communications
+
 We have verified until now the communications between machines, but not using the ROS framework and making this work might be challenging and you may get stuck several times until you finally understand the steps to do to make it work. As said in the previous section, if you have been following step-by-step this wiki, you may have already faced this problem, so this will not be a rough step for you.
 
 In order to do the communication between different systems running ROS, there are two ways to do it: having a unique *roscore* or having multiple *roscore*.

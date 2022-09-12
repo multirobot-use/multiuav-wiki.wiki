@@ -5,7 +5,9 @@ If you have never done experiments in real life before, this section might be a 
 ## Camera
 The camera is a very common sensor coupled to the drones as visual information is essential in almost any case. In this case, we use frequently the [Intel Realsense D435][realsense-d435] and the [Intel Realsense D455][realsense-d455] and launching the camera node in real life is not as simple as in simulation. You might be have many problems if you do not do it correctly.
 
-First, you have to :construction: find file to give permissions to the camera, so that you can use it in ROS, important to restart once is installed. To know in which port is the camera located, check the devices that appear on the */dev* folder by:
+First, you have to to give permissions to the camera, so that you can use it in ROS and read the data via USB, it is important to plug/unplug the USB once is installed. The file that we are talking about is [this][permission-camera-file] and you have to copy it in the */etc/udev/rules.d* folder.
+
+In addition, if you do not know in which port is the camera located, check the devices that appear on the */dev* folder by:
 
 - Disconnect camera
 - *ls /dev*
@@ -17,7 +19,7 @@ Secondly, you have to install the [realsense-ros][realsense-github] package and 
 
 **CAUTION**: Use the cable that is on the box of the camera. To make the camera work, you can not use any USB cable, it has to be a high-speed one. Ask to the guys of the lab if you need any help with this.
 
-Once you have accomplished this, now you can prepare your own launch file to execute the camera on ROS by using the example ones as a template. Nevertheless, we give you :construction: [here][realsense-launchfile] :construction: an example that may suit for you as well.
+Once you have accomplished this, now you can prepare your own launch file to execute the camera on ROS by using the example ones as a template. Nevertheless, we give you [here][realsense-launchfile] an example that may suit for you as well.
 
 These steps were to prepare the launch file for the camera, but you may want in your GCS the camera views of each camera in real time. For that, we have also prepared a [launch file][camera-viewer-launchfile] to use it as support.
 
@@ -25,9 +27,9 @@ These steps were to prepare the launch file for the camera, but you may want in 
 ## RTK antenna
 If you need more accurate positioning, you will need a RTK antenna (transmitter) connected to your GCS (via USB) and a RTK antenna (receiver) connected to each drone, all of this with the sky clear, no ceilings nor anything that can interfere in getting the GPS positions. It is very important to say that the corrections last a while to get fine, so you will need to get the whole thing connected a good time before launching everything in case you need very accurate measurements of the position.
 
-Here, we have prepared a [launch file][rtk-launchfile] from *grvc-utils* to get everything done and, we insist, this has to be launched and the RTK transmitter antenna has to be connected to the GCS. The corrections are sent to a topic called */rtcm_stream*, so in :construction: MAVROS or UAL? :construction: you need to specify the name of the topic of the corrections using the parameter :construction: check.
+Now, we show you a [launch file][rtk-launchfile] from *grvc-utils* to get everything done and, we insist, this has to be launched with the RTK transmitter antenna connected to the GCS. The corrections are sent to a topic called */rtcm_stream*, so in MAVROS launch you need to specify the name of the topic of the corrections using the parameter *rtcm_topic*.
 
-**NOTES**: it is very important to have the parameter :construction: set to *false*. In addition, make sure that the drones that have the RTK receiver antennas receive the corrections.
+**NOTES**: it is very important to have the parameter *is_here_gps* set to *false*. In addition, make sure that the drones that have the RTK receiver antennas receive the corrections.
 
 
 ## MAVROS
@@ -51,7 +53,7 @@ The most important thing here is that, to verify that *UAL* is working, you need
 
 
 ## Multimaster
-Launching multimaster is done in the same way as we have commented before in :construction: put hyperlink :construction:.
+Launching multimaster is done in the same way as we have commented before in the section of [multiple roscores][multiple-roscores-wiki].
 
 So, to sum up, [here][multimaster-launchfile] is an example of launch file of multimaster.
 
@@ -70,13 +72,15 @@ We leave [here][rosbag-launchfile] an example of rosbag recorder with a launch f
 [realsense-d435]: https://www.intelrealsense.com/depth-camera-d435/
 [realsense-d455]: https://www.intelrealsense.com/depth-camera-d455/
 [realsense-github]: https://github.com/IntelRealSense/realsense-ros/
-[realsense-launchfile]: google.com
-[camera-viewer-launchfile]: google.com
-[rtk-launchfile]: google.com
-[mavros-exp-launchfile]: google.com
-[mavros-sim-launchfile]: google.com
-[ual-exp-launchfile]: google.com
-[ual-sim-launchfile]: google.com
+[realsense-launchfile]: https://github.com/grvcTeam/multiuav_wiki/blob/main/launch/realsense.launch
+[camera-viewer-launchfile]: https://github.com/grvcTeam/multiuav_wiki/blob/main/launch/camera_experiment.launch
+[rtk-launchfile]: https://github.com/grvcTeam/grvc-utils/blob/master/rtkbasestation/launch/rtkbase.launch
+[mavros-exp-launchfile]: https://github.com/grvcTeam/grvc-ual/blob/master/ual_backend_mavros/launch/server.launch
+[mavros-sim-launchfile]: https://github.com/grvcTeam/grvc-ual/blob/master/ual_backend_mavros/launch/simulation.launch
+[ual-exp-launchfile]: https://github.com/grvcTeam/multiuav_wiki/blob/main/launch/ual_experiment.launch
+[ual-sim-launchfile]: https://github.com/grvcTeam/grvc-ual/blob/master/ual_backend_mavros/launch/simulation.launch
 [ual-teleop-keyboard]: https://github.com/grvcTeam/grvc-ual/blob/master/ual_teleop/scripts/key_teleop.py
-[multimaster-launchfile]: google.com
-[rosbag-launchfile]: google.com
+[multimaster-launchfile]: https://github.com/grvcTeam/multiuav_wiki/blob/main/launch/multimaster.launch
+[rosbag-launchfile]: https://github.com/grvcTeam/multiuav_wiki/blob/main/launch/rosbag_recorder_experiment.launch
+[permission-camera-file]: https://github.com/grvcTeam/multiuav_wiki/blob/main/others/99-realsense-libusb.rules
+[multiple-roscores-wiki]: https://github.com/grvcTeam/multiuav_wiki/wiki/Communicating-machines-with-ROS#multiple-roscores

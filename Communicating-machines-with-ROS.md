@@ -57,7 +57,7 @@ This procedure is not as simple as the other explained in the previous section. 
 
 1. We have to remind that we have already put a static IP for each machine (for the SAME NETWORK) and, now, it is **essential** to make the other machines know with whom each machine is going to be connected. For that, we have to add the IPs of the whole formation in the file */etc/hosts* file (it is very important to open it with *sudo*).
 
-:construction: add image to clarify
+![](images/etc_hosts.png)
 
 2. We have to set the environmental variables up in *~/.bashrc* or *~/.zshrc* depending on the shell that you are using in each machine. We suggest you to use the same shell, no matter which of them, just to avoid future problems with the shell installation scripts and so. As it was said before, with *multimaster* each machine is independent and they have their own roscore, so the IP that will appear in each machine is their corresponding one (and we suggest you to put it explicitly):
 
@@ -69,16 +69,19 @@ export ROS_MASTER_URI="http://*PCn*:11311/"
 
 export ROS_HOSTNAME="*PCn*"
 
+Here, we leave you an example of how can you write this on the *~/.bashrc* file:
 
-3. We must set the network settings **in each machine** for ip forwarding and ignoring the broadcast, see the section 2.1. of [this link][multimaster-tutorial].
+![](images/bashrc.png)
 
-As last, we have to prepare a launch file where we can configure the multicast and start the multimaster node itself. We recommend you to add a namespace when you add the prompt in order to differentiate the different multimaster nodes. Also, we suggest you to launch each multimaster with a namespace in order to avoid nodes with the same name that may interfere in the correct functioning of the system, even having node failures. In order to do so, just pust __ns:="*prefix*" at the end of the launch file. So, for launching:
+3. We must set the network settings **in each machine** for IP forwarding and ignoring the broadcast, see the section 2.1. of [this link][multimaster-tutorial].
+
+As last step, we have to prepare a launch file where we can configure the multicast and start the multimaster node itself. We recommend you to add a namespace when you add the prompt in order to differentiate the different multimaster nodes. Also, we suggest you to launch each multimaster with a namespace in order to avoid nodes with the same name that may interfere in the correct functioning of the system, even having node failures. In order to do so, just pust __ns:="*prefix*" at the end of the launch file. So, for launching:
 
 PCn:
 - *roscore*
 - roslaunch of multimaster, adding at the end of the prompt __ns:="whatever"
 
-:construction: put our own multimaster example, including the shell file that executes the previous the environmental variables and set them up to the correct values to allow broadcast and the forwarding; and making reference to [MBZIRC2020][website-mbzirc].
+Check out this [example][example-multimaster-execution] that we leave you here, including the shell file that executes the previous the environmental variables and set them up to the correct values to allow broadcast and the IP forwarding; and making reference to [MBZIRC2020][website-mbzirc] where the original launch file for multimaster was located.
 
 In theory, the launch file should not be touched to make everything working. As it is in the file we showed should be enough to work.
 
@@ -91,3 +94,5 @@ As a debug tool of your project executed in a distributed way and for the commun
 
 [multimaster-tutorial]: http://wiki.ros.org/multimaster_fkie/Tutorials/Setup%20a%20ROS%20master%20synchronization
 [website-multimaster]: http://wiki.ros.org/multimaster_fkie
+[website-mbzirc]: https://github.com/grvcTeam/mbzirc2020
+[example-multimaster-execution]: https://github.com/grvcTeam/multiuav_wiki/tree/main/communicating_machines_with_ros

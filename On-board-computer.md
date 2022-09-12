@@ -14,22 +14,20 @@ The name of the machine is what is typed behind the “@” when we open the ter
 - */etc/hostname*: where the machine name appears
 - */etc/hosts*: where the hosts IP are located, even of the machine itself
 
-:construction: Add screenshots to clarify this.
-
 Afterwards, it is advisable to reboot your computer to get your machine name applied.
 
 ### Setting a static IP
 As we plan to execute a Ground Control Station (GCS) and a UAV team in which the whole machines have connection between them, it is very important to have a **static IP address for each machine** and **DO NOT** use the one obtained from DHCP protocol in order to facilitate the communications afterwards.
 
-**BEFORE GOING ON WITH THIS**, it is very important that you have already done the setup of the network that you plan to use for the real experiments because each machine **MUST** be in the same network. :construction: Redirect to the section of *network* or whatever is called, where Router/Ubiquiti setup is explained.
+**BEFORE GOING ON WITH THIS**, it is very important that you have already done the setup of the network that you plan to use for the real experiments because each machine **MUST** be in the same network.
 
 To have a static IP address, we have to follow the next steps:
 
-Use *ifconfig* on the terminal, look out for the Ubiquiti's network and check the *inet* field to know the exact prefix of the network.
+Use *ifconfig* on the terminal, look out for the *inet* field to know the exact prefix of the network.
 
 :construction: Add screenshots to clarify this
 
-Then, choose the static IP that you desire for the network and you **ONLY** have to change the last field of the IPv4: XXX.XXX.XXX.**XXX** (the other three fields must be the same as before). The netmask must be 255.255.255.0 and the gateway must be XXX.XXX.XXX.**1** (same other three fields of the IPv4).
+Then, choose the static IP that you desire for the network and you **ONLY** have to change the last field of the IPv4: XXX.XXX.XXX.**XXX** (the other three fields must be the same as before). The netmask must be 255.255.255.0 and the gateway must be XXX.XXX.XXX.**1** (same other three fields of the IPv4). In addition, we suggest you to add as DNS 1.1.1.1 and 8.8.8.8.
 
 :construction: Add screenshots to clarify this
 

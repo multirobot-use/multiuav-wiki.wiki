@@ -25,11 +25,13 @@ To have a static IP address, we have to follow the next steps:
 
 Use *ifconfig* on the terminal, look out for the *inet* field to know the exact prefix of the network.
 
-<figure><img src="images/ifconfig_example.png"><figcaption>ifconfig EXAMPLE result</figcaption></figure>
+![](images/ifconfig_example.png)
 
 Then, choose the static IP that you desire for the network and you **ONLY** have to change the last field of the IPv4: XXX.XXX.XXX.**XXX** (the other three fields must be the same as before). The netmask must be 255.255.255.0 and the gateway must be XXX.XXX.XXX.**1** (same other three fields of the IPv4). In addition, we suggest you to add as DNS 1.1.1.1 and 8.8.8.8.
 
-<figure><img src="images/static_ip_config.png"><figcaption>Static IP configuration</figcaption></figure>
+![](images/static_ip_config.png)
+
+**NOTE**: in this example, the IPs does not coincide because the ifconfig was just an example for what you have to look for.
 
 ### Setting the same timezone, date and time in each machine
 It is **VERY** important to have the whole machines with the same timezone, date and time in each machine because, if we do not manage this, we will have many problems with the communications by the time you are trying to communicate your robots in ROS. To adjust it, we leave you here a [webpage][website-timezone] where is explained in detail how to change everything by terminal.

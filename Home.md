@@ -15,7 +15,7 @@ For this wiki, it is important to mention that we are working with [*grvc-ual*][
 
 ## Questions or need help?
 
-If you need any help, please contact us on :construction: insert link.
+If you need any help, please contact us.
 
 Author and maintainer: Damián Pérez. Contact info: damperez@us.es
 

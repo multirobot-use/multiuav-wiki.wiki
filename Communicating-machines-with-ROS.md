@@ -81,8 +81,8 @@ As last step, we have to prepare a launch file where we can configure the multic
 PCn:
 
 ```
-roscore (terminal 1)
-roslaunch your_package multimaster.launch __ns:=UAV1
+roscore   (terminal 1)
+roslaunch your_package multimaster.launch __ns:=UAV1   (terminal 2)
 ```
 
 

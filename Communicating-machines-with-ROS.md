@@ -43,7 +43,7 @@ export ROS_IP="*PC2*"
 
 export ROS_MASTER_URI="http://*PC1*:11311/"
 
-:construction: put picture better
+![](images/single_roscore.png)
 
 To verify if the whole system is working, you can try to use either *rostopic list* or *rosnode list* in order to check if the systems can see the others and try to either to publish or to listen to a topic from the other system.
 
@@ -69,9 +69,9 @@ export ROS_MASTER_URI="http://*PCn*:11311/"
 
 export ROS_HOSTNAME="*PCn*"
 
-Here, we leave you an example of how can you write this on the *~/.bashrc* file:
+Here, we leave you a scheme to understand better what we are referring:
 
-![](images/bashrc.png)
+![](images/multiple_roscores.png)
 
 3. We must set the network settings **in each machine** for IP forwarding and ignoring the broadcast, see the section 2.1. of [this link][multimaster-tutorial].
 

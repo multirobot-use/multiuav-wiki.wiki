@@ -95,7 +95,7 @@ You can try to do either *rosnode list* or *rostopic list* to verify if each mac
 
 Once you have verified that this is working, you can try to launch your project *in simulation* running in the GCS for instance the Gazebo world (the simulation environment itself); and simulate the drones with each on-board machine. If you accomplish this, the communication stuff is ready for the real experiments as well.
 
-As a debug tool of your project executed in a distributed way and for the communications, what you have done here is a good point. We suggest you to prepare the launch files that can execute the whole system with one click by using *tmuxinator* and shell files, so that you can almost recycle the whole thing for the experimental side. We leave you here an [example][example-distributed-execution] to execute the whole system in a distributed way. The files that you have to execute are the shell files that, remember you will need permissions to allow the execution. For that, use *sudo chmod +777 name_file.sh*.
+As a debug tool of your project executed in a distributed way and for the communications, what you have done here is a good point. We suggest you to prepare the launch files that can execute the whole system with one click by using *tmuxinator* and shell files, so that you can almost recycle the whole thing for the experimental side. We leave you here an [example][example-distributed-execution] to execute the whole system in a distributed way. The files that you have to execute are the shell files that, remember you will need permissions to allow the execution. For that, use *sudo chmod +x name_file.sh*.
 
 
 [multimaster-tutorial]: http://wiki.ros.org/multimaster_fkie/Tutorials/Setup%20a%20ROS%20master%20synchronization

@@ -33,7 +33,7 @@ Then, choose the static IP that you desire for the network and you **ONLY** have
 
 **NOTE**: in this example, the IPs does not coincide because the ifconfig was just an example for what you have to look for.
 
-**Tip**: we DO suggest you to not static IP addresses randomly. For instance, for UAVs the XXX.XXX.XXX.**10** onwards; for UGVs the XXX.XXX.XXX.**100** onwards for GCS you can use the XXX.XXX.XXX.**200** onwards, etc. This is just an example in order to make you understand that there are good practises at the time of doing it.
+**Tip**: we DO suggest you to not static IP addresses randomly. For instance, for UAVs the XXX.XXX.XXX.**10** onwards; for UGVs the XXX.XXX.XXX.**100** onwards; for GCS you can use the XXX.XXX.XXX.**200** onwards, etc. This is just an example in order to make you understand that there are good practises at the time of doing it, the choice of how you do it is yours.
 
 ### Setting the same timezone, date and time in each machine
 It is **VERY** important to have the whole machines with the same timezone, date and time in each machine because, if we do not manage this, we will have many problems with the communications by the time you are trying to communicate your robots in ROS. To adjust it, we leave you here a [webpage][website-timezone] where is explained in detail how to change everything by terminal.

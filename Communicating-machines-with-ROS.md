@@ -63,11 +63,11 @@ This procedure is not as simple as the other explained in the previous section. 
 
 PCn (running *roscore*, having as IP: *PCn*):
 
+```
 export ROS_IP="*PCn*"
-
 export ROS_MASTER_URI="http://*PCn*:11311/" 
-
 export ROS_HOSTNAME="*PCn*"
+```
 
 Here, we leave you a scheme to understand better what we are referring:
 

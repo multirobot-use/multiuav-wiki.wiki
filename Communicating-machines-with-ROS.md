@@ -32,16 +32,17 @@ Nevertheless, we show you down below how to make the setup, and it is as simple 
 
 PC1 (running *roscore*, having as IP: *PC1*):
 
-export ROS_IP="*PC1*"
-
-export ROS_MASTER_URI="http://*PC1*:11311/" 
-
+```
+export ROS_IP="PC1"
+export ROS_MASTER_URI="http://PC1:11311/" 
+```
 
 PC2 (not running *roscore*, having as IP: *PC2*):
 
-export ROS_IP="*PC2*"
-
-export ROS_MASTER_URI="http://*PC1*:11311/"
+```
+export ROS_IP="PC2"
+export ROS_MASTER_URI="http://PC1:11311/"
+```
 
 ![](images/single_roscore.png)
 
@@ -64,9 +65,9 @@ This procedure is not as simple as the other explained in the previous section. 
 PCn (running *roscore*, having as IP: *PCn*):
 
 ```
-export ROS_IP="*PCn*"
-export ROS_MASTER_URI="http://*PCn*:11311/" 
-export ROS_HOSTNAME="*PCn*"
+export ROS_IP="PCn"
+export ROS_MASTER_URI="http://PCn:11311/" 
+export ROS_HOSTNAME="PCn"
 ```
 
 Here, we leave you a scheme to understand better what we are referring:
@@ -78,8 +79,13 @@ Here, we leave you a scheme to understand better what we are referring:
 As last step, we have to prepare a launch file where we can configure the multicast and start the multimaster node itself. We recommend you to add a namespace when you add the prompt in order to differentiate the different multimaster nodes. Also, we suggest you to launch each multimaster with a namespace in order to avoid nodes with the same name that may interfere in the correct functioning of the system, even having node failures. In order to do so, just pust __ns:="*prefix*" at the end of the launch file. So, for launching:
 
 PCn:
-- *roscore*
-- roslaunch of multimaster, adding at the end of the prompt __ns:="whatever"
+
+```
+roscore (terminal 1)
+roslaunch your_package multimaster.launch __ns:=UAV1
+```
+
+
 
 Check out this [example][example-multimaster-execution] that we leave you here, including the shell file that executes the previous the environmental variables and set them up to the correct values to allow broadcast and the IP forwarding; and making reference to [MBZIRC2020][website-mbzirc] where the original launch file for multimaster was located.
 

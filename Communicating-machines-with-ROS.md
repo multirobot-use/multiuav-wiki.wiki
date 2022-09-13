@@ -78,11 +78,11 @@ Here, we leave you a scheme to understand better what we are referring:
 
 As last step, we have to prepare a launch file where we can configure the multicast and start the multimaster node itself. We recommend you to add a namespace when you add the prompt in order to differentiate the different multimaster nodes. Also, we suggest you to launch each multimaster with a namespace in order to avoid nodes with the same name that may interfere in the correct functioning of the system, even having node failures. In order to do so, just pust __ns:="*prefix*" at the end of the launch file. So, for launching:
 
-PCn:
+PCn (considering you have sourced a variable called *UAV_ID* for distributed executions):
 
 ```
-roscore   (terminal 1)
-roslaunch your_package multimaster.launch __ns:=UAV1   (terminal 2)
+(terminal 1)  roscore
+(terminal 2)  roslaunch your_package multimaster.launch __ns:=UAV$UAV_ID
 ```
 
 

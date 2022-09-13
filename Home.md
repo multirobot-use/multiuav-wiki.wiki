@@ -2,6 +2,8 @@ Welcome to the **Multi UAV wiki** - where we explain in detail how to prepare yo
 
 This documentation is written by the **GRVC** Lab at Seville (Spain), check out the [**GRVC** website][website-grvc].
 
+We highly recommend you to **follow this wiki** step-by-step taking into account the **chosen order of the sidebar**.
+
 ## Start working with our system!
 
 For this wiki, it is important to mention that we are working with [*grvc-ual*][website-ual] as an abstraction layer and we are relying on [*grvc-utils*][website-utils] to get additional packages.

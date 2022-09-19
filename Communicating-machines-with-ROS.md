@@ -5,7 +5,7 @@ In this section, we plan to cover the multi-robot communication using ROS (with 
 ## Previous steps
 If you have followed the recommended steps to set everything up, you should have already prepared the network architecture (using a router either connected to a Ubiquiti antenna or not). Make sure that the whole systems are connected to the same network using static IP for this network and verify it by using ping and trying to connect to the systems via SSH.
 
-**CAUTION**: if several devices are connected to the network, it may happen that the network is over its limits in terms of bandwidth (saturated), so the connection will not be as finest as desired and, in some cases, it may even don't work. As suggestion, we recommend you to install an app into your mobile phone to verify the network status in terms of density of traffic because you are able to change the channels of the network in case it is necessary.
+**CAUTION**: if several devices are connected to the network, it may happen that the network is over its limits in terms of bandwidth (saturated), so the connection will not be as fine as desired and, in some cases, it may even don't work. As a suggestion, we recommend you to install an app into your mobile phone to verify the network status in terms of density of traffic because you are able to change the channels of the network in case it is necessary.
 
 
 ## Setting the ROS communications
@@ -15,7 +15,7 @@ In order to do the communication between different systems running ROS, there ar
 
 
 ### Single roscore
-This way to make the communication is focused on simple communications with robust networks that may not need any complexity to set everything up properly, let's say the improvised and quick way to do it.
+This way to make the communication is focused on simple communications with robust networks that may not need any complexity to set everything up properly, let's say the improvised and quickest way to do it.
 
 It consists of having a unique *roscore* running, so one machine is running the whole system at first and then the others are running to this *roscore*, depending on it.
 
@@ -26,7 +26,7 @@ As drawbacks:
 - It is a centralized architecture, so we insist that depends on robust connections and, in real life, connection losses happen again and again
 - Slower communications between machines: every data has to pass first through the *roscore* (typically the GCS in these cases)
 
-It may seem that this does not have any good thing, but if you plan to do a simple communication between two machines this may be a good solution. The problem is, if there is a connection loss, the system which is not running the *roscore* will be over.
+It may seem that this does not have any good thing, but if you plan to make a simple communication between two machines this may be a good solution. The problem is, if there is a connection loss, the system which is not running the *roscore* will be over.
 
 Nevertheless, we show you down below how to make the setup, and it is as simple as adding to *~/.bashrc* or *~/.zshrc*:
 
@@ -52,11 +52,11 @@ To verify if the whole system is working, you can try to use either *rostopic li
 ### Multiple roscores
 To communicate with the ROS master, the group uses [*multimaster*][website-multimaster], which is a package we have to install: *multimaster_fkie*. Its proposal is to have a master on each machine and the masters will communicate with each other.
 
-Having multiple *roscores* let you keep the multi robot system working even in case of failure of connection or whatever as each system is running its own *roscore* (decentralized architecture); each robot has its own logic computed by itself and, depending on the case, does not need anything to be computed in a remote system. This tool is *multimaster* and, comparing to the unique *roscore* method, this is a more complex one to deal with, but having very rewards regarding the robustness, the data flow rate and the eficiency, among others. As drawback, we can say that understanding and running this for the first time may be quite challenging, but not impossible.
+Having multiple *roscores* lets you keep the multi robot system working even in case of failure of connection or whatever as each system is running its own *roscore* (decentralized architecture); each robot has its own logic computed by itself and, depending on the case, does not need anything to be computed in a remote system. This tool is *multimaster* and, comparing to the unique *roscore* method, this is a more complex one to deal with, but having very rewards regarding the robustness, the data flow rate and the efficiency, among others. As drawback, we can say that understanding and running this for the first time may be quite challenging, but not impossible.
 
 This procedure is not as simple as the other explained in the previous section. To make this work, we need several steps to be done:
 
-1. We have to remind that we have already put a static IP for each machine (for the SAME NETWORK) and, now, it is **essential** to make the other machines know with whom each machine is going to be connected. For that, we have to add the IPs of the whole formation in the file */etc/hosts* file (it is very important to open it with *sudo*).
+1. We have to remember that we have already put a static IP for each machine (for the SAME NETWORK) and, now, it is **essential** to make the other machines know with whom each machine is going to be connected. For that, we have to add the IPs of the whole formation in the file */etc/hosts* file (it is very important to open it with *sudo*).
 
 ![](images/etc_hosts.png)
 
@@ -76,7 +76,7 @@ Here, we leave you a scheme to understand better what we are referring:
 
 3. We must set the network settings **in each machine** for IP forwarding and ignoring the broadcast, see the section 2.1. of [this link][multimaster-tutorial].
 
-As last step, we have to prepare a launch file where we can configure the multicast and start the multimaster node itself. We recommend you to add a namespace when you add the prompt in order to differentiate the different multimaster nodes. Also, we suggest you to launch each multimaster with a namespace in order to avoid nodes with the same name that may interfere in the correct functioning of the system, even having node failures. In order to do so, just pust __ns:="*prefix*" at the end of the launch file. So, for launching:
+As a last step, we have to prepare a launch file where we can configure the multicast and start the multimaster node itself. We recommend you to add a namespace when you add the prompt in order to differentiate the different multimaster nodes. Also, we suggest you to launch each multimaster with a namespace in order to avoid nodes with the same name that may interfere with the correct functioning of the system, even having node failures. In order to do so, just pust __ns:="*prefix*" at the end of the launch file. So, for launching:
 
 PCn (considering you have sourced a variable called *UAV_ID* for distributed executions):
 
@@ -91,7 +91,7 @@ Check out this [example][example-multimaster-execution] that we leave you here, 
 
 In theory, the launch file should not be touched to make everything working. As it is in the file we showed should be enough to work.
 
-You can try to do either *rosnode list* or *rostopic list* to verify if each machine see the others' nodes, even try to publish on a topic with one machine and try to listen to it in another.
+You can try to do either *rosnode list* or *rostopic list* to verify if each machine sees the others' nodes, even try to publish on a topic with one machine and try to listen to it in another.
 
 Once you have verified that this is working, you can try to launch your project *in simulation* running in the GCS for instance the Gazebo world (the simulation environment itself); and simulate the drones with each on-board machine. If you accomplish this, the communication stuff is ready for the real experiments as well.
 

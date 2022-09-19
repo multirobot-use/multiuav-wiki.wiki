@@ -6,6 +6,13 @@ In this section, we plan to talk about the autopilot's configuration, from both 
 
 ## PX4
 :construction: TBD
+Example of table if necessary:
+| **Name of parameter** | **Value** | **Additional information** |
+| --------------------- | --------- | -------------------------- |
+| TO | BE | DONE :construction: |
+| TO | BE | DONE :construction: |
+| TO | BE | DONE :construction: |
+| TO | BE | DONE :construction: |
 
 ## Ardupilot
 :construction: TBD

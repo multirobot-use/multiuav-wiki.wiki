@@ -31,9 +31,33 @@ Then, choose the static IP that you desire for the network and you **ONLY** have
 
 ![](images/static_ip_config.png)
 
-**NOTE**: in this example, the IPs do not coincide because the ifconfig was just an example of what you have to look for.
+**NOTE**: in this example, the IPs do not coincide because the *ifconfig* plot shown before was just an example of what you have to look for.
 
 **Tip**: we DO suggest you to not static IP addresses randomly. For instance, for UAVs the XXX.XXX.XXX.**10** onwards; for UGVs the XXX.XXX.XXX.**100** onwards; for GCS you can use the XXX.XXX.XXX.**200** onwards, etc. This is just an example in order to make you understand that there are good practises at the time of doing it, the choice of how you do it is yours.
+
+Once you have the static IPs prepared in each PC, try to ping to each other. For instance, to ping a machine whose IP is 192.168.0.20:
+
+```
+ping 192.168.0.20
+```
+
+An easier way to do it when you work with several systems is to add the IPs of the machines in the */etc/hosts* file. This way, there is a correspondence between the IP and the name that you give to the IP. For instance, in the example we show below the machine's name is *machine1*:
+
+```
+192.168.0.20 machine1
+```
+
+And you can ping or refer to this machine by using the ID that you have given to it in the */etc/hosts* file instead of the IP:
+
+```
+ping machine1
+```
+
+You can also use it to connect to this system via SSH:
+
+```
+ssh username_of_machine@machine1
+```
 
 ### Setting the same timezone, date and time in each machine
 It is **VERY** important to have the whole machines with the same timezone, date and time in each machine because, if we do not manage this, we will have many problems with the communications by the time you are trying to communicate your robots in ROS. To adjust it, we leave you here a [webpage][website-timezone] where is explained in detail how to change everything by terminal.

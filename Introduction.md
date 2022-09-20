@@ -4,7 +4,7 @@ In this wiki, we are introducing a way to launch multi robot systems in which we
 
 To launch the robots, we are going to use the **GRVC** Lab developed system as an abstraction layer: [*grvc-ual*][website-ual]; and the additional packages coming from [*grvc-utils*][website-utils].
 
-&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;Next section: [**Required materials**](Required-materials)
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;Next section: [**Required materials**](Required-materials)
 
 [website-ual]: https://github.com/grvcTeam/grvc-ual/
 [website-utils]: https://github.com/grvcTeam/grvc-utils/

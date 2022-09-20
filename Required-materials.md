@@ -9,4 +9,4 @@ The essential materials for the setup are the following:
 
 Everything that has been mentioned here should be given to you if you are coming from the **GRVC** lab and your main duty here is to only prepare the on-board computer and to deal with the communication between the different systems using ROS, but you may face some struggles during the process, so it is important to keep in mind that any of the previous things may fail at any moment. Anyway, in this wiki, we are going to give you a step-by-step protocol in order to avoid these unfortunate issues.
 
-Next section: [**Necessary tools**](Necessary-tools)
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;Next section: [**Necessary tools**](Necessary-tools)

@@ -27,4 +27,4 @@ Configuring the serial communication with the onboard flight computer using **TE
 | SR2_* | 10 | 10 Hz; to enable the data stream over the serial port |
 
 
-Next section: [**Communicating machines with ROS**](Communicating-machines-with-ROS)
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;Next section: [**Communicating machines with ROS**](Communicating-machines-with-ROS)

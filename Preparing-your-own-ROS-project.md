@@ -27,7 +27,7 @@ Here, we leave an [example][shell-installation-file] for a shell file to install
 ### TIP: Spread the launch files
 It is a good practice to have unique launch files instead of one with all the project to launch, not only because if one part misses you have to relaunch everything, but also for having the functionality correctly segmented and organized. It is recommended to have parameters easily callable when the processes to run in the UAV team are the same, except for minor details, as it could be the identificator (ID) of the drone. In the case that one node fails, it can be easily reconnected by launching that node again. Examples will be shown at the end of the wiki.
 
-Next section: [**Configuring the autopilot**](Autopilot)
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;Next section: [**Configuring the autopilot**](Autopilot)
 
 
 [website-ual]: https://github.com/grvcTeam/grvc-ual/

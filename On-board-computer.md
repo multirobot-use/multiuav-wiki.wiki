@@ -62,7 +62,7 @@ ssh username_of_machine@machine1
 ### Setting the same timezone, date and time in each machine
 It is **VERY** important to have the whole machines with the same timezone, date and time in each machine because, if we do not manage this, we will have many problems with the communications by the time you are trying to communicate your robots in ROS. To adjust it, we leave you here a [webpage][website-timezone] where is explained in detail how to change everything by terminal.
 
-Next section: [**Preparing your own ROS project**](Preparing-your-own-ROS-project)
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;Next section: [**Preparing your own ROS project**](Preparing-your-own-ROS-project)
 
 [releases-ubuntu]: https://releases.ubuntu.com/
 [website-ros]: https://www.ros.org/

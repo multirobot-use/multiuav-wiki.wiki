@@ -39,7 +39,7 @@ From the side of the *router*, the Ubiquiti antenna (transmitter) is connected t
 
 From the side of the systems, each one needs a Ubiquiti antenna (receiver) which is connected to the on-board PC through an Ethernet cable.
 
-Next section: [**Preparing the on-board computer**](On-board-computer)
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;Next section: [**Preparing the on-board computer**](On-board-computer)
 
 
 [tmux-installation]: https://computingforgeeks.com/linux-tmux-cheat-sheet/

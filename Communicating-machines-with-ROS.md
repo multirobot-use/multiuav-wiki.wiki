@@ -5,11 +5,11 @@ In this section, we plan to cover the multi-robot communication using ROS (with 
 ## Previous steps
 If you have followed the recommended steps to set everything up, you should have already prepared the network architecture (using a router either connected to a Ubiquiti antenna or not). Make sure that the whole systems are connected to the same network using static IP for this network and verify it by using ping and trying to connect to the systems via SSH.
 
-**CAUTION**: if several devices are connected to the network, it may happen that the network is over its limits in terms of bandwidth (saturated), so the connection will not be as fine as desired and, in some cases, it may even don't work. As a suggestion, we recommend you to install an app into your mobile phone to verify the network status in terms of density of traffic because you are able to change the channels of the network in case it is necessary.
+**CAUTION**: if several devices are connected to the network, it may happen that the network is over its limits in terms of bandwidth (saturated), so the connection will not be as fine as desired and, in some cases, it may even don't work. As a suggestion, we recommend you to install an app into your mobile phone to verify the network status in terms of traffic density because you are able to change the channels of the network in case it is necessary.
 
 
 ## Setting the ROS communications
-We have verified until now the communications between machines, but not using the ROS framework and making this work might be challenging and you may get stuck several times until you finally understand the steps to do to make it work. As said in the previous section, if you have been following step-by-step this wiki, you may have already faced this problem, so this will not be a rough step for you.
+Until now, we have verified the communications between machines, but not using the ROS framework. Dealing with this might be challenging and you may get stuck several times until you finally understand the steps to do to make it work.
 
 In order to do the communication between different systems running ROS, there are two ways to do it: having a unique *roscore* or having multiple *roscore*.
 
@@ -46,7 +46,7 @@ export ROS_MASTER_URI="http://PC1:11311/"
 
 ![](images/single_roscore.png)
 
-To verify if the whole system is working, you can try to use either *rostopic list* or *rosnode list* in order to check if the systems can see the others and try to either to publish or to listen to a topic from the other system.
+To verify if the whole system is working, you can try to use either *rostopic list* or *rosnode list* in order to check if the systems can see the others and try to either publishing or listening to a topic from the other system.
 
 
 ### Multiple roscores
@@ -76,7 +76,7 @@ Here, we leave you a scheme to understand better what we are referring:
 
 3. We must set the network settings **in each machine** for IP forwarding and ignoring the broadcast, see the section 2.1. of [this link][multimaster-tutorial].
 
-As a last step, we have to prepare a launch file where we can configure the multicast and start the multimaster node itself. We recommend you to add a namespace when you add the prompt in order to differentiate the different multimaster nodes. Also, we suggest you to launch each multimaster with a namespace in order to avoid nodes with the same name that may interfere with the correct functioning of the system, even having node failures. In order to do so, just pust __ns:="*prefix*" at the end of the launch file. So, for launching:
+As a last step, we have to prepare a launch file where we can configure the multicast and start the multimaster node itself. In addition, we suggest you to launch each multimaster with a namespace in order to avoid nodes with the same name that may interfere with the correct functioning of the system, even having node failures. In order to do so, just pust __ns:="*prefix*" at the end of the launch file. So, for launching:
 
 PCn (considering you have sourced a variable called *UAV_ID* for distributed executions):
 
@@ -89,13 +89,17 @@ PCn (considering you have sourced a variable called *UAV_ID* for distributed exe
 
 Check out this [example][example-multimaster-execution] that we leave you here, including the shell file that executes the previous the environmental variables and set them up to the correct values to allow broadcast and the IP forwarding; and making reference to [MBZIRC2020][website-mbzirc] where the original launch file for multimaster was located.
 
-In theory, the launch file should not be touched to make everything working. As it is in the file we showed should be enough to work.
+In theory, the launch file should not be touched to make everything work. As it is in the file we showed should be enough to work.
 
 You can try to do either *rosnode list* or *rostopic list* to verify if each machine sees the others' nodes, even try to publish on a topic with one machine and try to listen to it in another.
 
 Once you have verified that this is working, you can try to launch your project *in simulation* running in the GCS for instance the Gazebo world (the simulation environment itself); and simulate the drones with each on-board machine. If you accomplish this, the communication stuff is ready for the real experiments as well.
 
-As a debug tool of your project executed in a distributed way and for the communications, what you have done here is a good point. We suggest you to prepare the launch files that can execute the whole system with one click by using *tmuxinator* and shell files, so that you can almost recycle the whole thing for the experimental side. We leave you here an [example][example-distributed-execution] to execute the whole system in a distributed way. The files that you have to execute are the shell files that, remember you will need permissions to allow the execution. For that, use *sudo chmod +x name_file.sh*.
+As a debug tool of your project executed in a distributed way and for the communications, what you have done here is a good point. We suggest you to prepare the launch files that can execute the whole system with one click by using *tmuxinator* and shell files, so that you can almost recycle the whole thing for the experimental side. We leave you here an [example][example-distributed-execution] to execute the whole system in a distributed way. The files that you have to execute are the shell files that, remember you will need permissions to allow the execution. For that:
+
+```
+sudo chmod +x name_file.sh
+```
 
 
 [multimaster-tutorial]: http://wiki.ros.org/multimaster_fkie/Tutorials/Setup%20a%20ROS%20master%20synchronization

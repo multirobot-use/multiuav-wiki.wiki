@@ -5,7 +5,7 @@ If you have never done experiments in real life before, this section might be a 
 ## Camera
 The camera is a very common sensor coupled to the drones as visual information is essential in almost any case. In this case, we use frequently the [Intel Realsense D435][realsense-d435] and the [Intel Realsense D455][realsense-d455] and launching the camera node in real life is not as simple as in simulation. You might have many problems if you do not do it correctly.
 
-First, you have to give permissions to the camera, so that you can use it in ROS and read the data via USB, it is important to plug/unplug the USB once is installed. The file that we are talking about is [this one][permission-camera-file] and you have to copy it in the */etc/udev/rules.d* folder.
+First, you have to give permissions to the camera, so that you can use it in ROS and read the data via USB, it is important to unplug/plug the USB once is installed. The file that we are talking about is [this one][permission-camera-file] and you have to copy it in the */etc/udev/rules.d* folder.
 
 In addition, if you do not know in which port is the camera located, check the devices that appear on the */dev* folder by:
 

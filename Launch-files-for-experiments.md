@@ -5,7 +5,7 @@ If you have never done experiments in real life before, this section might be a 
 ## Camera
 The camera is a very common sensor coupled to the drones as visual information is essential in almost any case. In this case, we use frequently the [Intel Realsense D435][realsense-d435] and the [Intel Realsense D455][realsense-d455] and launching the camera node in real life is not as simple as in simulation. You might have many problems if you do not do it correctly.
 
-First, you have to give permissions to the camera, so that you can use it in ROS and read the data via USB, it is important to plug/unplug the USB once is installed. The file that we are talking about is [this][permission-camera-file] and you have to copy it in the */etc/udev/rules.d* folder.
+First, you have to give permissions to the camera, so that you can use it in ROS and read the data via USB, it is important to plug/unplug the USB once is installed. The file that we are talking about is [this one][permission-camera-file] and you have to copy it in the */etc/udev/rules.d* folder.
 
 In addition, if you do not know in which port is the camera located, check the devices that appear on the */dev* folder by:
 
@@ -33,7 +33,7 @@ Now, we show you a [launch file][rtk-launchfile] from *grvc-utils* to get everyt
 
 
 ## MAVROS
-*MAVROS* is the one responsible for communicating the messages from UAL to the autopilot (*PX4*/*Ardupilot*) via *MAVLink*. To execute *MAVROS* in real experiments, you have to make several changes comparing to the simulated one.
+*MAVROS* is the one responsible for communicating the messages from UAL to the autopilot (*PX4/Ardupilot*) via *MAVLink*. To execute *MAVROS* in real experiments, you have to make several changes comparing to the simulated one.
 
 [Here][mavros-sim-launchfile], we show you an example of *MAVROS* launch file for simulation and right [here][mavros-exp-launchfile] a launch file for real experiments.
 
@@ -45,11 +45,15 @@ In case that you are using *UAL*, it happens the same as in *MAVROS*.
 
 [Here][ual-sim-launchfile], we show you an example of the *UAL* launch file for simulation and right [here][ual-exp-launchfile] a launch file for real experiments.
 
-There is an important detail in *UAL* and is the *home_pose* param. Once you run *UAL* the drone (wherever is placed) will think it is in *home_pose* position from the start, so be careful with the position that you give to it. We highly recommend you to try to nail it as much as possible and take into account that this position does not need to be the same as the simulation ones, you need to adapt the real experiment to the real environment.
+There is an important detail in *UAL* and is the *home_pose* param. Once you run *UAL* the drone (wherever is placed) will think it is in *home_pose* position from the start, so be careful with the position that you give to it. We highly recommend you to try to nail it as much as possible and take into account that this position does not need to be the same as the simulation one, you need to adapt the real experiment to the real environment.
 
 The most important thing here is that, to verify that *UAL* is working, you need to be launching *MAVROS*. The most important thing about *UAL* system is to give the log of "*UAVx* is ready!". This will happen if UAL receives the GPS information from *MAVROS*.
 
-**IMPORTANT**: you may have some problems with the positioning. We highly recommend you to be echoing the position of each drone in every moment. Sometimes, it may happen that the *home_pose* does not apply correctly. In that case, you can use the service from *UAL* called *set_home* to correct it. You can invoke it by typing *rosservice call /ual/set_home "set_z: false/true"*. In addition, you may have some problems when you move the drone with positioning. You may need to use the [teleop keyboard][ual-teleop-keyboard] from *grvc-ual* to send any new reference of velocity/position because, sometimes, there are remnant references that make the drone fly to nowhere.
+**VERY IMPORTANT**:
+- The positioning that you will be receiving from *MAVROS* is in latitude/longitude/altitude coordinates because it comes from the GPS. Normally, you will work with XYZ coordinates. To adapt it, you will need to **georeference** the origin that you plan to use in your experiments in real life and, for that, you can use [Google Maps][google-maps] as support to get the concrete coordinates (try to catch the whole decimals to make the origin point more accurate). In the callback of the positioning **inside your code**, you can use this [library][geo-xyz-transformation-library] and this [source code][geo-xyz-transformation-source] as example from *grvc-utils* to deal with the transformations, but you will need to give the latitude/longitude coordinates as reference in order to be able to do the transformations
+- You may have some problems with the positioning. We highly recommend you to **be echoing the position of each drone in every moment**
+- Sometimes, it may happen that the *home_pose* does not apply correctly. In that case, you can use the service from *UAL* called *set_home* to correct it. You can invoke it by typing *rosservice call /ual/set_home "set_z: false/true"*
+- You may have some problems when you move the drone with positioning. You may need to use the [teleop keyboard][ual-teleop-keyboard] from *grvc-ual* to send any new reference of velocity/position because, sometimes, there are remnant references that make the drone fly to nowhere
 
 
 ## Multimaster
@@ -84,3 +88,6 @@ We leave [here][rosbag-launchfile] an example of rosbag recorder with a launch f
 [rosbag-launchfile]: https://github.com/grvcTeam/multiuav_wiki/blob/main/launch/rosbag_recorder_experiment.launch
 [permission-camera-file]: https://github.com/grvcTeam/multiuav_wiki/blob/main/others/99-realsense-libusb.rules
 [multiple-roscores-wiki]: https://github.com/grvcTeam/multiuav_wiki/wiki/Communicating-machines-with-ROS#multiple-roscores
+[google-maps]: https://www.google.es/maps/?hl=en
+[geo-xyz-transformation-library]: https://github.com/grvcTeam/grvc-utils/blob/master/mission_lib/include/geographic_to_cartesian.h
+[geo-xyz-transformation-source]: https://github.com/grvcTeam/grvc-utils/blob/master/mission_lib/src/geographic_to_cartesian.cpp

@@ -74,7 +74,7 @@ Here, we leave you a scheme to understand better what we are referring:
 
 ![](images/multiple_roscores.png)
 
-3. We must set the network settings **in each machine** for IP forwarding and ignoring the broadcast, see the section 2.1. of [this link][multimaster-tutorial].
+3. We must set the network settings **in each machine** for IP forwarding and ignoring the broadcast, see the section 2.1 of [this link][multimaster-tutorial].
 
 As a last step, we have to prepare a launch file where we can configure the multicast and start the multimaster node itself. In addition, we suggest you to launch each multimaster with a namespace in order to avoid nodes with the same name that may interfere with the correct functioning of the system, even having node failures. In order to do so, just pust __ns:="*prefix*" at the end of the launch file. So, for launching:
 

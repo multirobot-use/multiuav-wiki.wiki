@@ -29,7 +29,7 @@ If you need more accurate positioning, you will need an RTK antenna (transmitter
 
 Now, we show you a [launch file][rtk-launchfile] from *grvc-utils* to get everything done and, we insist, this has to be launched with the RTK transmitter antenna connected to the GCS. The corrections are sent to a topic called */rtcm_stream*, so in MAVROS launch you need to specify the name of the topic of the corrections using the parameter *rtcm_topic*.
 
-**NOTES**: it is very important to have the parameter *is_here_gps* set to *false*. In addition, make sure that the drones that have the RTK receiver antennas receive the corrections.
+**NOTES**: it is very important to have the parameter *is_here_gps* set to *false*. In addition, make sure that the drones that have the RTK receiver antennas get the corrections.
 
 
 ## MAVROS
@@ -51,9 +51,9 @@ The most important thing here is that, to verify that *UAL* is working, you need
 
 **VERY IMPORTANT**:
 - The positioning that you will be receiving from *MAVROS* is in latitude/longitude/altitude coordinates because it comes from the GPS. Normally, you will work with XYZ coordinates. To adapt it, you will need to **georeference** the origin that you plan to use in your experiments in real life and, for that, you can use [Google Maps][google-maps] as support to get the concrete coordinates (try to catch the whole decimals to make the origin point more accurate). In the callback of the positioning **inside your code**, you can use this [library][geo-xyz-transformation-library] and this [source code][geo-xyz-transformation-source] as example from *grvc-utils* to deal with the transformations, but you will need to give the latitude/longitude coordinates as reference in order to be able to do the transformations
-- You may have some problems with the positioning. We highly recommend you to **be echoing the position of each drone in every moment**
+- You may have some problems with the positioning along the experiment. We highly recommend you to **be echoing the position of each drone in every moment**
 - Sometimes, it may happen that the *home_pose* does not apply correctly. In that case, you can use the service from *UAL* called *set_home* to correct it. You can invoke it by typing *rosservice call /ual/set_home "set_z: false/true"*
-- You may have some problems when you move the drone with positioning. You may need to use the [teleop keyboard][ual-teleop-keyboard] from *grvc-ual* to send any new reference of velocity/position because, sometimes, there are remnant references that make the drone fly to nowhere
+- You may have some issues when you try to move the drone with positioning mode. If this happens, you can resort to the [teleop keyboard][ual-teleop-keyboard] from *grvc-ual* to send any new reference of velocity/position because, sometimes, there are remnant references that make the drone fly to nowhere
 
 
 ## Multimaster

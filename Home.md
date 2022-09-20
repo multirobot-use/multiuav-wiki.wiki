@@ -7,7 +7,7 @@ We highly recommend you to **follow this wiki** step-by-step taking into account
 1. [Introduction](Introduction), in which we introduce the problem
 2. [Required materials](Required-materials), in which we talk about the essential stuff you need to go on with the experiments
 3. [Necessary tools](Necessary-tools), in which we get you in the necessary software that you should be familiar with
-4. [Preparing the on-board computer](On-board-computer), in which we set the PC up and give some tips to avoid future unforeseen issues
+4. [Preparing the on-board computer](On-board-computer), in which we set the PC up and give some tips to avoid unforeseen issues
 5. [Preparing your own ROS project](Preparing-your-own-ROS-project), in which we tell you the essential stuff to launch your project
 6. [Configuring the autopilot](Autopilot), in which we tell you how to configure the whole autopilot system
 7. [Communicating machines with ROS](Communicating-machines-with-ROS), in which we propose two methods to make the communication between machines using ROS

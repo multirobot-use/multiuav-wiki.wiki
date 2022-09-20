@@ -17,7 +17,7 @@ Compile all the packages of the workspace. Verify that your project is working a
 
 **NOTE**: what we DO suggest you is to prepare a shell file that installs everything (ROS, dependencies, necessary packages, the project itself, etc) and adapts everything to make it work with one single shot. In addition, it is interesting to add some environmental variable created by you and add it to the shell installation file on the files *~/.bashrc or ~/.zshrc* so that **you have a unique identification for that drone for distributed execution purposes, for instance, UAV_ID="1"**. We leave here down below how to add this environmental variable to either *~/.bashrc or ~/.zshrc* (and it is quite important to be **sourced**):
 
-```(Necessary-tools)
+```
 export UAV_ID="1"
 ```
 

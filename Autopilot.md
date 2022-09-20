@@ -25,3 +25,6 @@ Configuring the serial communication with the onboard flight computer using **TE
 | SERIAL2_PROTOCOL |     2     |         MAVLink2           |
 | SERIAL2_BAUD | 921 | 921600 bauds |
 | SR2_* | 10 | 10 Hz; to enable the data stream over the serial port |
+
+
+Next section: [**Communicating machines with ROS**](Communicating-machines-with-ROS)

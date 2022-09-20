@@ -1,4 +1,4 @@
-[**HOME**](Home) » Preparing your own project
+[**HOME**](Home) » Preparing your own ROS project
 
 ## Essential things to launch the project
 Once you have your on-board PCs prepared, now you are able to install in each of them the project in ROS you plan to execute in real life **in simulation**. For that, the essential things that are necessary to have if you plan to use the *UAL* system:
@@ -17,7 +17,7 @@ Compile all the packages of the workspace. Verify that your project is working a
 
 **NOTE**: what we DO suggest you is to prepare a shell file that installs everything (ROS, dependencies, necessary packages, the project itself, etc) and adapts everything to make it work with one single shot. In addition, it is interesting to add some environmental variable created by you and add it to the shell installation file on the files *~/.bashrc or ~/.zshrc* so that **you have a unique identification for that drone for distributed execution purposes, for instance, UAV_ID="1"**. We leave here down below how to add this environmental variable to either *~/.bashrc or ~/.zshrc* (and it is quite important to be **sourced**):
 
-```
+```(Necessary-tools)
 export UAV_ID="1"
 ```
 
@@ -26,6 +26,8 @@ Here, we leave an [example][shell-installation-file] for a shell file to install
 
 ### TIP: Spread the launch files
 It is a good practice to have unique launch files instead of one with all the project to launch, not only because if one part misses you have to relaunch everything, but also for having the functionality correctly segmented and organized. It is recommended to have parameters easily callable when the processes to run in the UAV team are the same, except for minor details, as it could be the identificator (ID) of the drone. In the case that one node fails, it can be easily reconnected by launching that node again. Examples will be shown at the end of the wiki.
+
+Next section: [**Configuring the autopilot**](Autopilot)
 
 
 [website-ual]: https://github.com/grvcTeam/grvc-ual/

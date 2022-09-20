@@ -101,6 +101,8 @@ As a debug tool of your project executed in a distributed way and for the commun
 sudo chmod +x file_name.sh
 ```
 
+Next section: [**Launch files for experiments**](Launch-files-for-experiments)
+
 
 [multimaster-tutorial]: http://wiki.ros.org/multimaster_fkie/Tutorials/Setup%20a%20ROS%20master%20synchronization
 [website-multimaster]: http://wiki.ros.org/multimaster_fkie

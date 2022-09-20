@@ -98,7 +98,7 @@ Once you have verified that this is working, you can try to launch your project 
 As a debug tool of your project executed in a distributed way and for the communications, what you have done here is a good point. We suggest you to prepare the launch files that can execute the whole system with one click by using *tmuxinator* and shell files, so that you can almost recycle the whole thing for the experimental side. We leave you here an [example][example-distributed-execution] to execute the whole system in a distributed way. The files that you have to execute are the shell files that, remember you will need permissions to allow the execution. For that:
 
 ```
-sudo chmod +x name_file.sh
+sudo chmod +x file_name.sh
 ```
 
 

@@ -26,7 +26,7 @@ For this wiki, it is important to mention that we are working with [*grvc-ual*][
 
 If you need any help, please contact us.
 
-Author and maintainer: Damián Pérez. Contact info: damperez@us.es
+Main author and maintainer: Damián Pérez. Contact info: damperez@us.es
 
 [website-grvc]: https://grvc.us.es/
 [website-ual]: https://github.com/grvcTeam/grvc-ual/

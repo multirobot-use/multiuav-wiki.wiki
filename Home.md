@@ -4,7 +4,7 @@ This documentation is written by the **GRVC** Lab at Seville (Spain), check out 
 
 We highly recommend you to **follow this wiki** step-by-step taking into account the **chosen order of the sidebar**:
 
-1. [Introduction](Introduction), in which we introduce the problem
+1. [Introduction](Introduction), in which we make a brief introduction about what is going to be done
 2. [Required materials](Required-materials), in which we talk about the essential stuff you need to go on with the experiments
 3. [Necessary tools](Necessary-tools), in which we get you in the necessary software that you should be familiar with
 4. [Preparing the on-board computer](On-board-computer), in which we set the PC up and give some tips to avoid unforeseen issues

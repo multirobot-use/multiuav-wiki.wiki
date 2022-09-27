@@ -26,7 +26,7 @@ The proposal of using NTP (*Network Time Protocol*) server function is to synchr
 
 The typical configuration of an NTP is to take one of the computers you have on the Ground Station and configure it as an NTP server. This is a very simple process that can be looked up on [Google][ntp-server]. Afterwards, you configure the rest of the computers to connect to the IP of that computer and read the time on that computer. 
 
-**Problem**: the University of Seville has blocked the port that uses the NTP protocol, if you use another external network there should not be any problems. Working for external experiments would not have any problems.
+**Problem**: the University of Seville has blocked the port that uses the NTP protocol. If you use another external network there should not be any problems. Working for external experiments would not have any problems.
 
 **NOTE**: RaspPis do not keep time because they do not have a clock to calculate the time when they are off. Since NUCs do have a clock and the time will be synchronized, NTP is not mandatory, but ideally it should be done to make sure the timestamps make sense.
 

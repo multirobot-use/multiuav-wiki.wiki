@@ -9,7 +9,7 @@ It is important to have installed in the on-board systems the suitable version o
 
 As advice, it is important to have the machine name well defined and differentiable from the other machines. For instance, if we have 3 UAVs in our team, you could name them “NUC1”, “NUC2”, “NUC3”; "UAV1", "UAV2", "UAV3"... We also suggest to use simple passwords to the machines.
 
-The name of the machine is what is typed behind the “@” when we open the terminal. We also can figure out the name of our machine and change it by modifying both files in case you plan to do so:
+The name of the machine is what is typed behind the “@” when we open the terminal. We also can figure the name out of our machine and change it by modifying both files in case you plan to do so:
 
 - */etc/hostname*: where the machine name appears
 - */etc/hosts*: where the hosts IP are located, even of the machine itself
@@ -17,7 +17,7 @@ The name of the machine is what is typed behind the “@” when we open the ter
 Afterwards, it is advisable to reboot your computer to get your machine name applied.
 
 ### Setting a static IP
-As we plan to execute a Ground Control Station (GCS) and a UAV team in which the whole machines have connection between them, it is very important to have a **static IP address for each machine** and **DO NOT** use the one obtained from DHCP protocol in order to facilitate the communications afterwards.
+As we plan to execute a *Ground Control Station* (GCS) and a UAV team in which the whole machines have connection between them, it is very important to have a **static IP address for each machine** and **DO NOT** use the one obtained from DHCP protocol in order to facilitate the communications afterwards.
 
 **BEFORE GOING ON WITH THIS**, it is very important that you have already done the setup of the network that you plan to use for the real experiments because each machine **MUST** be in the same network.
 
@@ -33,7 +33,7 @@ Then, choose the static IP that you desire for the network and you **ONLY** have
 
 **NOTE**: in this example, the IPs do not coincide because the *ifconfig* plot shown before was just an example of what you have to look for.
 
-**Tip**: we DO suggest you to not static IP addresses randomly. For instance, for UAVs the XXX.XXX.XXX.**10** onwards; for UGVs the XXX.XXX.XXX.**100** onwards; for GCS you can use the XXX.XXX.XXX.**200** onwards, etc. This is just an example in order to make you understand that there are good practises at the time of doing it, the choice of how you do it is yours.
+**Tip**: we DO suggest you to not set static IP addresses randomly. For instance, for UAVs the XXX.XXX.XXX.**10** onwards; for UGVs the XXX.XXX.XXX.**100** onwards; for GCS you can use the XXX.XXX.XXX.**200** onwards, etc. This is just an example in order to make you understand that there are good practises at the time of doing it, the choice of how you do it is yours.
 
 Once you have the static IPs prepared in each PC, try to ping to each other. For instance, to ping a machine whose IP is 192.168.0.20:
 

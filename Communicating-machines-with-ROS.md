@@ -11,13 +11,13 @@ If you have followed the recommended steps to set everything up, you should have
 ## Setting the ROS communications
 Until now, we have verified the communications between machines, but not using the ROS framework. Dealing with this might be challenging and you may get stuck several times until you finally understand the steps to do to make it work.
 
-In order to do the communication between different systems running ROS, there are two ways to do it: having a unique *roscore* or having multiple *roscore*.
+In order to do the communication between different systems running ROS, there are two ways to do it: having a unique/single *roscore* or having multiple *roscore*.
 
 
 ### Single roscore
 This way to make the communication is focused on simple communications with robust networks that may not need any complexity to set everything up properly, let's say the improvised and quickest way to do it.
 
-It consists of having a unique *roscore* running, so one machine is running the whole system at first and then the others are running to this *roscore*, depending on it.
+It consists of having a unique *roscore* running, so one machine is launching the whole infrastructure of ROS and then the others are connected to this *roscore*.
 
 As mentioned before, the advantage here is that you do not have to run any additional package nor prepare anything except for the macros that we are going to show you right after.
 
@@ -74,7 +74,7 @@ Here, we leave you a scheme to understand better what we are referring:
 
 ![](images/multiple_roscores.png)
 
-3. We must set the network settings **in each machine** for IP forwarding and ignoring the broadcast, see the section 2.1 of [this link][multimaster-tutorial].
+3. We must set the network settings **in each machine** for IP forwarding and ignoring the broadcast, see the section 2.1 of [this link][multimaster-tutorial]. Take into account that these changes are temporary. If you reboot your PC, it will be undone.
 
 As a last step, we have to prepare a launch file where we can configure the multicast and start the multimaster node itself. In addition, we suggest you to launch each multimaster with a namespace in order to avoid nodes with the same name that may interfere with the correct functioning of the system, even having node failures. In order to do so, just pust __ns:="*prefix*" at the end of the launch file. So, for launching:
 

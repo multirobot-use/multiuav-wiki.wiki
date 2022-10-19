@@ -1,4 +1,4 @@
-[**HOME**](Home) » Required materials
+[**HOME**](Home) » Required material
 
 The essential materials for the setup are the following:
 

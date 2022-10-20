@@ -25,7 +25,8 @@ It is important to mention that our system configuration is based on our library
 If you need any help, please contact us.
 
 Main author and maintainer: Damián Pérez. Contact info: 
-damperez@us.es || damianperez8@gmail.com
+
+:e-mail:damperez@us.es || damianperez8@gmail.com
 
 [![Linkedin](https://i.stack.imgur.com/gVE0j.png) LinkedIn](https://www.linkedin.com/in/damianjesusperezmorales/) &nbsp;
 

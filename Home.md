@@ -26,7 +26,7 @@ If you need any help, please contact us.
 
 Main author and maintainer: Damián Pérez. Contact info: 
 
-:e-mail:damperez@us.es || damianperez8@gmail.com
+:e-mail: damperez@us.es || damianperez8@gmail.com
 
 [![Linkedin](https://i.stack.imgur.com/gVE0j.png) LinkedIn](https://www.linkedin.com/in/damianjesusperezmorales/) &nbsp;
 

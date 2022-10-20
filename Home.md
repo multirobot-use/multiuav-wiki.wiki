@@ -24,7 +24,8 @@ It is important to mention that our system configuration is based on our library
 
 If you need any help, please contact us.
 
-Main author and maintainer: Damián Pérez. Contact info: damperez@us.es
+Main author and maintainer: Damián Pérez. Contact info: damperez@us.es; damianperez8@gmail.com; [LinkedIn][damian-linkedin]
 
 [website-ual]: https://github.com/grvcTeam/grvc-ual/
 [website-utils]: https://github.com/grvcTeam/grvc-utils/
+[damian-linkedin]: https://www.linkedin.com/in/damianjesusperezmorales/

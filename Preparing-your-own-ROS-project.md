@@ -35,4 +35,4 @@ It is a good practice to have unique launch files instead of one with all the pr
 [website-ros]: https://www.ros.org/
 [website-docker]: https://www.docker.com/
 [website-mbzirc]: https://github.com/grvcTeam/mbzirc2020
-[shell-installation-file]: https://github.com/grvcTeam/multiuav_wiki/blob/main/preparing_your_project/installation_file_example.sh
+[shell-installation-file]: https://github.com/multirobot-use/multirobot-wiki/blob/main/preparing_your_project/installation_file_example.sh

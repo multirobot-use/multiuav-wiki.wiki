@@ -29,7 +29,7 @@ The typical configuration of an NTP is to take one of the computers you have on 
 
 **NOTE**: RaspPis do not keep time because they do not have a clock to calculate the time when they are off. Since NUCs do have a clock and the time will be synchronized, NTP is not mandatory, but ideally it should be done to make sure the timestamps make sense.
 
-## Ubiquiti antenna
+## Ubiquiti
 Ubiquiti is an american company which manufactures products related to wireless data communication, such as routers.
 
 In the case of the GRVC Lab, we are using a Ubiquiti antenna in order to have a more robust and stable connection, as well as having more range in the connection. Nevertheless, this is not mandatory, but advisable.

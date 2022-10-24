@@ -1,33 +1,34 @@
 [**HOME**](Home) » Useful tools
 
 In this section, we describe some useful tools for the setup and operation of the multi-UAV system, together with their basic configuration. 
+
 ## tmux
-*tmux* is, in few words, a *Terminal MUltipleXer*; which means that in the same window (shell session) you can have as many terminals as you desire.
+*tmux* is a *Terminal MUltipleXer*, which means that in the same window (shell session) you can have as many terminals as you want.
 
-This is very useful for our purpose here as we plan to develop experiments in real life with a multi UAV team, which means that we need a tool that can arrange this in a safe and comfortable way. Thus, if used properly with macros and the launch files are correctly organized, it can launch the whole system with one click with the assistance of *tmuxinator*.
+This is very useful to manage multi-robot systems, as we need a tool to access all computers involved in a safe and comfortable way. If tmux is used properly with macros and the launch files of our system are correctly organized, the whole system could be easily launched with one click with the assistance of *tmuxinator*.
 
-Here, we leave an [installation tutorial][tmux-installation] with some tips on how to move through this tool. In some cases, the basic knowledge is not enough, so we leave also here the whole [cheatsheet][tmux-cheatsheet] of this tool.
+Here, we leave an [installation tutorial][tmux-installation] with some tips on how to use tmux. We also leave here a complete [cheatsheet][tmux-cheatsheet].
 
-An advantage of the usage of *tmux* to work in a remote computer (via SSH) is that the session is actually being executed on the remote computer, being the screen image just the only thing shared. So when the connection to a remote computer is lost, the tmux session does not die as well and can be recovered without any loss.
+Another advantage of the usage of *tmux* to work in a remote computer (via SSH) is that the session is actually being executed on the remote computer, being the screen image the only thing shared. Therefore, when the connection to a remote computer is lost, the tmux session does not die as well and it can be restored without any loss.
 
 ## tmuxinator
-*tmuxinator* is a tool that lets to create a preconfigured tmux session using .yml files. This way, you can prepare the whole system that you plan to launch with no necessity of type everytime the same prompts.
+*tmuxinator* is a tool that lets you create a preconfigured tmux session using .yml files. This way, you can prepare the whole system that you plan to launch without the need to type every time the same prompts.
 
-Here, we leave the [*tmuxinator* github][tmuxinator-github] where you can see the installation guide and some examples which may be more than the necessary, so we leave also here another [tutorial][tmuxinator-simple] which is quite simple to know the basic about this tool. Anyway, you will see some examples along this wiki focused on what you are looking for, so you can use it as a template.
+Here, we leave the [*tmuxinator* github][tmuxinator-github], where you can see an installation guide and some configuration examples. We also leave here another [tutorial][tmuxinator-simple] to learn the basics about tmuxinator. Anyway, you will see some examples along this wiki which you could use as a template for your multi-UAV system.
 
 ## SSH
 SSH (*Secure Shell*/*Secure Socket Shell*), in few words, is a protocol used to log in on remote computers in a safe way.
 
-This tool is **essential** here as you are able to connect to the on-board PCs without the necessity to have it close to you, only being turned on and in the same network as your GCS. It is important to get the knowledge (at least the basic) about how this works, so I leave you an [SSH tutorial][ssh-tutorial] so that you can get the basic concepts and notions and to develop simple tests by yourself in case you have not already worked with this tool.
+This tool is **essential** here as you will be able to connect to the on-board PCs without the necessity to have it close to you, only being turned on and in the same network as your Ground Control Station. We leave you an [SSH tutorial][ssh-tutorial] so that you can get the basic concepts and notions and develop simple tests by yourself.
 
 ## NTP
-The proposal of using NTP (*Network Time Protocol*) server function is to synchronize time stamps in all the computers during the test. Even if your project does not need to share time marks between nodes, this is useful to be able to replay ROS bagfiles having time stamp consistency.
+The purpose of using an NTP (*Network Time Protocol*) server is to synchronize time stamps for all computers during the test. Even if your project does not need to share time marks between machines, this synchronization is useful to be able to replay ROS bagfiles later with time stamp consistency.
 
-The typical configuration of an NTP is to take one of the computers you have on the Ground Station and configure it as an NTP server. This is a very simple process that can be looked up on [Google][ntp-server]. Afterwards, you configure the rest of the computers to connect to the IP of that computer and read the time on that computer. 
+A typical NTP configuration is using one of the computers on the Ground Station as an NTP server. This is a very simple process that can be looked up on [Google][ntp-server]. You need to configure the NTP server and then configure the NTP client on the rest of computers to connect to the IP of that server. 
 
-**Problem**: the University of Seville has blocked the port that uses the NTP protocol. If you use another external network there should not be any problems. Working for external experiments would not have any problems.
+**Possible issue**: check the NTP port is available in your network. For instance, the University of Seville has blocked the port that uses the NTP protocol. For simulation tests on the University network you may have problems, for field experiments it should be fine.
 
-**NOTE**: RaspPis do not keep time because they do not have a clock to calculate the time when they are off. Since NUCs do have a clock and the time will be synchronized, NTP is not mandatory, but ideally it should be done to make sure the timestamps make sense.
+**NOTE**: Raspberry Pis do not keep time because they do not have a clock to calculate the time when they are switched off. Since Intel NUCs do have a clock and their time will be synchronized, NTP is not mandatory, but ideally it should be done to make sure the timestamps make sense.
 
 ## Ubiquiti
 Ubiquiti is an american company which manufactures products related to wireless data communication, such as routers.

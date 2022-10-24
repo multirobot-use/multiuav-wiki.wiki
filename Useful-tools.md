@@ -37,8 +37,7 @@ In the case of our lab, we are using an Ubiquiti wireless device in order to hav
 
 From the side of the *router*, a Ubiquiti transmitter is connected to the router through an Ethernet cable. From the side of the UAVs, each one needs an Ubiquiti receiver which is connected to the on-board PC through another Ethernet cable.
  
-
-This router is connected to a preconfigured RaspberryPi, in which you have some stickers attached to it which gives you the information to configure a mobile as an access point to spread Internet to the systems that are connected to the Ubiquiti.
+**NOTE**: in our setup, the router on the Ground Station is connected to a preconfigured RaspberryPi, in which you have some stickers attached to it which gives you the information to configure a mobile as an access point to spread Internet to the systems that are connected to the Ubiquiti.
 
 
 &emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;Next section: [**Preparing the on-board computer**](On-board-computer)

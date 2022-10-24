@@ -2,7 +2,7 @@
 
 - [Introduction](Introduction)
 - [Required material](Required-material)
-- [Necessary tools](Necessary-tools)
+- [Useful tools](Useful-tools)
     * [tmux](https://github.com/grvcTeam/multiuav_wiki/wiki/Necessary-tools#tmux)
     * [tmuxinator](https://github.com/grvcTeam/multiuav_wiki/wiki/Necessary-tools#tmuxinator)
     * [SSH](https://github.com/grvcTeam/multiuav_wiki/wiki/Necessary-tools#ssh)

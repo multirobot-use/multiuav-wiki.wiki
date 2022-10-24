@@ -4,7 +4,7 @@ In this wiki, we describe the setup to launch a multi-UAV team with a ROS-based 
 
 Besides, to launch our multi-UAV system, we use UAL, a ROS library developed by the **GRVC** Lab at the University of Seville that acts as an abstraction layer for autopilot interfacing: [*grvc-ual*][website-ual]; and the additional auxiliar packages coming from [*grvc-utils*][website-utils].
 
-&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;Next section: [**Required materials**](Required-materials)
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;Next section: [**Required material**](Required-material)
 
 [website-ual]: https://github.com/grvcTeam/grvc-ual/
 [website-utils]: https://github.com/grvcTeam/grvc-utils/

@@ -10,4 +10,4 @@ From the hardware point of view, the list with the basic components is the follo
 
 Given that you have all hardware and your UAV platforms adjusted and ready to fly, your main task will be to configure all software on board the UAVs and the communication network. This wiki will guide you through the process and will also give you some hints to solve common issues.
 
-&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;Next section: [**Necessary tools**](Necessary-tools)
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;Next section: [**Useful tools**](Useful-tools)

@@ -1,7 +1,6 @@
-[**HOME**](Home) » Necessary tools
+[**HOME**](Home) » Useful tools
 
-In this section, we plan to show you a little introduction about the necessary knowledge about the technologies that we are going to use to carry out the experiments in real life.
-
+In this section, we describe some useful tools for the setup and operation of the multi-UAV system, together with their basic configuration. 
 ## tmux
 *tmux* is, in few words, a *Terminal MUltipleXer*; which means that in the same window (shell session) you can have as many terminals as you desire.
 

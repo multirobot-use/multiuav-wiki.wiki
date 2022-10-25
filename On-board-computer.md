@@ -1,4 +1,4 @@
-[**HOME**](Home) » On board computer
+[**HOME**](Home) » On-board computer
 
 In this section, we are going to tell you step-by-step how to prepare your on-board computer for each UAV.
 

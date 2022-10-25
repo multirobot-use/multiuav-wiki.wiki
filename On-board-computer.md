@@ -1,20 +1,20 @@
 [**HOME**](Home) » On-board computer
 
-In this section, we are going to tell you step-by-step how to prepare your on-board computer for each UAV.
+In this section, we describe how to prepare your on-board computer for each UAV.
 
 ## OS
-It is important to have installed in the on-board systems the suitable version of [Ubuntu][releases-ubuntu] and [ROS][website-ros] according to the project that will be launched.
+First, you should have installed in the on-board computer a suitable version of [Ubuntu][releases-ubuntu] and [ROS][website-ros] according to the project that will be launched.
 
-**NOTE**: In case that you plan to use [*UAL*][website-ual], it is important to say that it will work only on Ubuntu 16 and Ubuntu 18.
+**NOTE**: In case that you plan to use [*UAL*][website-ual], it is important to check the compatible Ubuntu and ROS versions. Currently, UAL only works on Ubuntu 16 and Ubuntu 18.
 
-As advice, it is important to have the machine name well defined and differentiable from the other machines. For instance, if we have 3 UAVs in our team, you could name them “NUC1”, “NUC2”, “NUC3”; "UAV1", "UAV2", "UAV3"... We also suggest to use simple passwords to the machines.
+It is important to have the name of each machine well defined and differentiable from the other machines. For instance, if we have 3 UAVs in our team, you could name them “NUC1”, “NUC2”, “NUC3”; "UAV1", "UAV2", "UAV3", etc. We also suggest using simple passwords for the machines, as you will have to access many times.
 
-The name of the machine is what is typed behind the “@” when we open the terminal. We also can figure the name out of our machine and change it by modifying both files in case you plan to do so:
+The name of the machine is what is typed behind the “@” when we open a terminal. In order to set configure the name of a machine in Linux, you should modify two files:
 
 - */etc/hostname*: where the machine name appears
-- */etc/hosts*: where the hosts IP are located, even of the machine itself
+- */etc/hosts*: where the IPs and hostnames of other machines in the network are located, including the localhost
 
-Afterwards, it is advisable to reboot your computer to get your machine name applied.
+It is advisable to configure those files with IPs and names of all our computers involved in the experiments, on each of the computers. Afterwards, it is advisable to reboot your computer to get your machine name applied.
 
 ### Setting a static IP
 As we plan to execute a *Ground Control Station* (GCS) and a UAV team in which the whole machines have connection between them, it is very important to have a **static IP address for each machine** and **DO NOT** use the one obtained from DHCP protocol in order to facilitate the communications afterwards.

@@ -13,7 +13,7 @@
         * [Setting a static IP](https://github.com/grvcTeam/multiuav_wiki/wiki/On-board-computer#setting-a-static-ip)
         * [Timezone, date and time](https://github.com/grvcTeam/multiuav_wiki/wiki/On-board-computer#setting-the-same-timezone-date-and-time-in-each-machine)
 - [Preparing your own ROS project](Preparing-your-own-ROS-project)
-    * [Essential things to launch the project](https://github.com/grvcTeam/multiuav_wiki/wiki/Preparing-your-own-ROS-project#essential-things-to-launch-the-project)
+    * [Required things to launch the project](https://github.com/grvcTeam/multiuav_wiki/wiki/Preparing-your-own-ROS-project#required-things-to-launch-the-project)
         * [TIP: Spread the launch files](https://github.com/grvcTeam/multiuav_wiki/wiki/Preparing-your-own-ROS-project#tip-spread-the-launch-files)
 - [Configuring the autopilot](Autopilot)
     * [PX4](https://github.com/grvcTeam/multiuav_wiki/wiki/Autopilot#px4)

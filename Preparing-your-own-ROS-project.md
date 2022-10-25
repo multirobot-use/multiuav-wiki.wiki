@@ -1,7 +1,7 @@
 [**HOME**](Home) » Preparing your own ROS project
 
 ## Required things to launch the project
-Once you have all on-board computers configured, you can install in each of them your specific ROS project. If you are using the *UAL* system, you should:
+Once you have all on-board computers configured, you can install on each of them your specific ROS project. If you are using the *UAL* system, you should:
 
 - Have [ROS][website-ros] installed.
 - Have [grvc-ual][website-ual] installed.

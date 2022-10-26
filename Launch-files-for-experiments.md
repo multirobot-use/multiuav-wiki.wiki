@@ -1,13 +1,13 @@
 [**HOME**](Home) » Launch files for experiments
 
-In this section, we summarize the main things that should be launch for multi-UAV experiments with our system. Some parts will depend on the project itself but the section tries to set a starting point and give some hints for common issues.
+In this section, we summarize the main things that should be launched for multi-UAV experiments with our system. Some parts will depend on the project itself but the section tries to set a starting point and give some hints for common issues.
 
 ## Camera
 Cameras are very common sensors to run in UAV experiments. We use frequently Intel RGBD cameras, such as [Intel Realsense D435][realsense-d435] or [Intel Realsense D455][realsense-d455].
 
 In order to launch the camera, you first have to give it permission, so that it can be used in ROS and access via USB. This is done with [this file][permission-camera-file], which has to be copied in the */etc/udev/rules.d* folder. It is important to unplug/plug the USB once installed.
 
-Also, if you do not know in which port the camera is located, check the devices that appear on the */dev* folder with the following procedure:
+Also, if you need to know in which port the camera is located, check the devices that appear on the */dev* folder with the following procedure:
 
 - Disconnect the camera
 - *ls /dev*
@@ -29,15 +29,15 @@ If you need highly accurate positioning for the UAVs, you may need an RTK GPS. F
 
 If you fly a single UAV in your experiment, you could send RTK corrections to the UAV via the telemetry link. See an [tutorial][ardupilot-rtk] to configure Ardupilot to do so. If you have multiple UAVs, you need to broadcast RTK corrections for all of them. You could run this [launch file][rtk-launchfile] from *grvc-utils* on the GCS to do that. With this ROS node, RTK corrections are read and publish on a ROS topic called */rtcm_stream*. In MAVROS launch file of each UAV, you need to specify the name of the topic with the RTK corrections using the parameter *rtcm_topic*.
 
-**NOTE**: it is very important to have the parameter *is_here_gps* set to *false*. 
+**NOTE**: it is very important to have the parameter *is_here_gps* set to *false* in the *rtkbase.launch* given in grvc-utils. 
 
 
 ## MAVROS
-*MAVROS* is the one responsible for communicating the messages from UAL to the autopilot (*PX4/Ardupilot*) via *MAVLink*. To execute *MAVROS* in real experiments, you have to make several changes comparing to the simulated one.
+MAVROS is the component responsible for communicating with the autopilot (PX4/Ardupilot) via MAVLink. To execute MAVROS in real experiments there are several differences with a simulated environment.
 
-[Here][mavros-sim-launchfile], we show you an example of *MAVROS* launch file for simulation and right [here][mavros-exp-launchfile] a launch file for real experiments.
+[Here][mavros-sim-launchfile], we show you an example of a MAVROS launch file for a simulation and right [here][mavros-exp-launchfile] a launch file for real experiments.
 
-Once you execute *MAVROS* in real life, make sure that the nodes exist and the topics are being published. Check out if, at least, the battery topic or the status topic is publishing anything. If this happens, you have connection with the autopilot. Right after, check if the GPS topic is publishing and, if this one does not work, there may be a problem with the autopilot configuration that is not retransmitting the topics.
+After executing MAVROS, make sure that the node exists and the topics are being published. Check out if, at least, the battery topic or the status topic is publishing anything. If this happens, you have connection with the autopilot. Right after, check if the GPS topic is publishing. If this one does not work, there may be a problem with the autopilot configuration, so that topics are not properly retransmitted.
 
 
 ## UAL
@@ -57,9 +57,10 @@ The most important thing here is that, to verify that *UAL* is working, you need
 
 
 ## Multimaster
-Launching multimaster is done in the same way as we have commented before in the section of [multiple roscores][multiple-roscores-wiki].
 
-So, to sum up, [here][multimaster-launchfile] is an example of launch file of multimaster.
+If you are going to use multiple masters, launch multimaster as it was explained in the section of [multiple ROS masters][multiple-ros-masters-wiki].
+
+[Here][multimaster-launchfile] is an example of a launch file for multimaster.
 
 
 ## Project itself

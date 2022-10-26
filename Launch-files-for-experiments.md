@@ -41,19 +41,15 @@ After executing MAVROS, make sure that the node exists and the topics are being 
 
 
 ## UAL
-In case that you are using *UAL*, it happens the same as in *MAVROS*.
+In case that you are using UAL, you will have to launch it on each UAV. [Here][ual-sim-launchfile], we show you an example of an UAL launch file for simulation and right [here][ual-exp-launchfile] a launch file for real experiments. Check that UAL is corretly working, this happens when the message "*UAVx* is ready!" shows up. This will happen if UAL receives the GPS information from MAVROS. 
 
-[Here][ual-sim-launchfile], we show you an example of the *UAL* launch file for simulation and right [here][ual-exp-launchfile] a launch file for real experiments.
-
-There is an important detail in *UAL* and is the *home_pose* param. Once you run *UAL*, the drone (wherever is placed) will think it is in *home_pose* position from the start, so be careful with the position that you give to it. We highly recommend you to try to nail it as much as possible and take into account that this position does not need to be the same as the simulation one, you need to adapt the real experiment to the real environment.
-
-The most important thing here is that, to verify that *UAL* is working, you need to be launching *MAVROS*. The most important thing about *UAL* system is to give the log of "*UAVx* is ready!". This will happen if UAL receives the GPS information from *MAVROS*.
+A relevant detail in UAL is the *home_pose* param. When UAL is launched, the UAV (wherever it is placed) will think that it starts in that *home_pose* position, so be careful with this parameter. Select a take-off position for each UAV that is easily measurable, mark in on the ground, and start UAVs always from that same position. Take into account that those positions do not need to be the same as in simulation.
 
 **VERY IMPORTANT**:
-- The positioning that you will be receiving from *MAVROS* is in latitude/longitude/altitude coordinates because it comes from the GPS. Normally, you will work with XYZ coordinates. To adapt it, you will need to **georeference** the origin that you plan to use in your experiments in real life and, for that, you can use [Google Maps][google-maps] as support to get the concrete coordinates (try to catch the whole decimals to make the origin point more accurate). In the callback of the positioning **inside your code**, you can use this [library][geo-xyz-transformation-library] and this [source code][geo-xyz-transformation-source] as example from *grvc-utils* to deal with the transformations, but you will need to give the latitude/longitude coordinates as reference in order to be able to do the transformations
-- You may have some problems with the positioning along the experiment. We highly recommend you to **be echoing the position of each drone in every moment**
-- Sometimes, it may happen that the *home_pose* does not apply correctly. In that case, you can use the service from *UAL* called *set_home* to correct it. You can invoke it by typing *rosservice call /ual/set_home "set_z: false/true"*
-- You may have some issues when you try to move the drone with positioning mode. If this happens, you can resort to the [teleop keyboard][ual-teleop-keyboard] from *grvc-ual* to send any new reference of velocity/position because, sometimes, there are remnant references that make the drone fly to nowhere
+- Positioning information from MAVROS comes in geographic coordinates (latitude/longitude/altitude), as they are read from the GPS. You will usually work with XYZ coordinates. For this conversion, you need to **georeference** the origin of the coordinate system for your experiments. For that, you can use [Google Maps][google-maps] to get the specific GPS coordinates (try to catch the whole decimals to make the origin point more accurate). In the callback where the UAV position is received **inside your code**, you can use this [library][geo-xyz-transformation-library] and this [source code][geo-xyz-transformation-source] as example from *grvc-utils* to deal with coordinate conversion. You will need to give the latitude/longitude origin coordinates as reference in order to do the transformation.
+- You may have some problems with UAV positioning along the experiment, due to GPS jumps. We highly recommend you **echoing the position of each UAV for monitoring**.
+- Sometimes, it may happen that the *home_pose* parameter does not apply correctly. In that case, you can use the service from UAL called *set_home* to correct it. You can invoke it by typing *rosservice call /ual/set_home "set_z: false/true"*.
+- If you experience issues when you try to move the UAV in positioning mode, you can resort to the [teleop keyboard][ual-teleop-keyboard] from *grvc-ual* to send any new reference of velocity/position because, sometimes, there are remnant references that make the UAV fly to nowhere.
 
 
 ## Multimaster

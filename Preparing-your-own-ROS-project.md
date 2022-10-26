@@ -19,7 +19,7 @@ export UAV_ID="1"
 ```
 Check here for a detailed [example][shell-installation-file] of a shell file to install a whole project. 
 
-## TIP: Spread the launch files
+## Tip: Spread the launch files
 It is a good practice to have distributed launch files instead of one with all the project to launch, not only because if one part fails you have to relaunch everything, but also to have all functionalities correctly separated and organized. It is also recommended having parameters easily callable when the processes to run on the UAV team are the same, except for minor details, as it could be the identifier (ID) of the UAV. In the case that a node fails, it could be easily reconnected by launching that node again. Some examples will be shown at the end of the wiki.
 
 &emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;Next section: [**Configuring the autopilot**](Autopilot)

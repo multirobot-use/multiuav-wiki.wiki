@@ -1,27 +1,27 @@
 [**HOME**](Home) » Launch files for experiments
 
-If you have never done experiments in real life before, this section might be a saviour for you. However, we have not tested the whole hardware available, so we cannot focus in each detail, but this is a good point to start if you are numb and do not know where to begin.
+In this section, we summarize the main things that should be launch for multi-UAV experiments with our system. Some parts will depend on the project itself but the section tries to set a starting point and give some hints for common issues.
 
 ## Camera
-The camera is a very common sensor coupled to the drones as visual information is essential in almost any experiment. In this case, we use frequently the [Intel Realsense D435][realsense-d435] and the [Intel Realsense D455][realsense-d455] and launching the camera node in real life is not as simple as in simulation. You might have many problems if you do not do it correctly.
+Cameras are very common sensors to run in UAV experiments. We use frequently Intel RGBD cameras, such as [Intel Realsense D435][realsense-d435] or [Intel Realsense D455][realsense-d455].
 
-First, you have to give permissions to the camera, so that you can use it in ROS and read the data via USB, it is important to unplug/plug the USB once is installed. The file that we are talking about is [this one][permission-camera-file] and you have to copy it in the */etc/udev/rules.d* folder.
+In order to launch the camera, you first have to give it permission, so that it can be used in ROS and access via USB. This is done with [this file][permission-camera-file], which has to be copied in the */etc/udev/rules.d* folder. It is important to unplug/plug the USB once installed.
 
-In addition, if you do not know in which port is the camera located, check the devices that appear on the */dev* folder by:
+Also, if you do not know in which port the camera is located, check the devices that appear on the */dev* folder with the following procedure:
 
-- Disconnect camera
+- Disconnect the camera
 - *ls /dev*
-- Connect camera
+- Connect the camera
 - *ls /dev*
 - Check the changes
 
-Secondly, you have to install the [realsense-ros][realsense-github] package and try to launch a simple example shown in their GitHub.
+After the camera is accessible, you have to install the [realsense-ros][realsense-github] package and try to launch the simple example shown in their GitHub.
 
-**CAUTION**: Use the cable that is on the box of the camera. To make the camera work, you cannot use any USB cable, it has to be a high-speed one. Ask for the guys in the lab if you need any help with this.
+**CAUTION**: Use the cable that is in the camera box. To make the camera work, you cannot use any USB cable, it has to be a high-speed one. 
 
-Once you have accomplished this, now you can prepare your own launch file to execute the camera on ROS by using the example ones as a template. Nevertheless, we give you [here][realsense-launchfile] an example that may suit for you as well.
+Once you have accomplished this, you can prepare your own launch file to execute the camera on ROS by using the examples above as templates. Nevertheless, we give you [here][realsense-launchfile] another launch example.
 
-These steps were to prepare the launch file for the camera, but you may want in your GCS the camera views of each camera in real time. For that, we have also prepared a [launch file][camera-viewer-launchfile] to use it as a support.
+Finally, these steps were to prepare the launch file for the camera, but you may also want to visualize the camera views on your GCS in real time. For that, check this [launch file][camera-viewer-launchfile].
 
 
 ## RTK antenna

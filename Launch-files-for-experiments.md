@@ -89,7 +89,7 @@ We leave [here][rosbag-launchfile] an example of rosbag recorder with a launch f
 [multimaster-launchfile]: https://github.com/grvcTeam/multiuav_wiki/blob/main/launch/multimaster.launch
 [rosbag-launchfile]: https://github.com/grvcTeam/multiuav_wiki/blob/main/launch/rosbag_recorder_experiment.launch
 [permission-camera-file]: https://github.com/grvcTeam/multiuav_wiki/blob/main/others/99-realsense-libusb.rules
-[multiple-roscores-wiki]: https://github.com/grvcTeam/multiuav_wiki/wiki/Communicating-machines-with-ROS#multiple-roscores
+[multiple-ros-masters-wiki]: https://github.com/grvcTeam/multiuav_wiki/wiki/Communicating-machines-with-ROS#multiple-ros-masters
 [google-maps]: https://www.google.es/maps/?hl=en
 [geo-xyz-transformation-library]: https://github.com/grvcTeam/grvc-utils/blob/master/mission_lib/include/geographic_to_cartesian.h
 [geo-xyz-transformation-source]: https://github.com/grvcTeam/grvc-utils/blob/master/mission_lib/src/geographic_to_cartesian.cpp

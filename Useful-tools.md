@@ -28,7 +28,7 @@ A typical NTP configuration is using one of the computers on the Ground Station 
 
 **Possible issue**: check the NTP port is available in your network. For instance, the University of Seville has blocked the port that uses the NTP protocol. For simulation tests on the University network you may have problems, for field experiments it should be fine.
 
-**NOTE**: Raspberry Pis do not have an internal clock to synchronize their time, so NTP is mandatory to use them in multi-robot settings. Intel NUCs do have an internal clock and their time is synchronized, so NTP would not be mandatory but recommended in order to make sure that timestamps between machines are always coherent.
+**NOTE**: Raspberry Pis do not have an internal clock to synchronize their time, so NTP is mandatory to use them in multi-robot settings. Intel NUCs do have an internal clock and their time gets synchronized, so NTP would not be mandatory but recommended in order to make sure that timestamps do not derive eventually and are always coherent between machines.
 
 ## Ubiquiti
 Ubiquiti is an american company which manufactures products related to wireless data communication, such as routers.

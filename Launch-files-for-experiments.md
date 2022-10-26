@@ -64,14 +64,14 @@ If you are going to use multiple masters, launch multimaster as it was explained
 
 
 ## Project itself
-So, now, you have to execute your project itself that you should have tested before on simulation.
+Of course, you have to execute your own project, i.e., the specific software you want to test in the experiments. This should have been previously tested in simulation.
 
 ## Rosbag recorder
-You will probably want a launch file to record those rosbags that you want. We highly recommend you to record it in the on-board PC, not in the GCS, as you may have more than enough computation for your task on the on-board PC and the data is coming out from that PC so, in case of connection loss, you will keep the whole data in theory.
+You will probably want a launch file to record rosbags during the experiment. We recommend you recording UAV data on the on-board computer instead of on the GCS, so that data are not downstreamed and rosbag are correctly stored even in case of a communication loss.
 
-We leave [here][rosbag-launchfile] an example of rosbag recorder with a launch file.
+Check [here][rosbag-launchfile] an example of a rosbag recorder with a launch file. Make sure to select properly the topics so that you do not save a huge amount of data that will never be used. Special care should be taken with camera topics, to save the compressed images topics.
 
-**NOTE**: to reproduce it once everything is recorded, we suggest you to use RViz first to check that everything is okay and, then, you can analyse the data using *Python* or *MATLAB*, although there are some other ways to get the data, these are the most common.
+**NOTE**: to reproduce a rosbag after the experiment, we suggest you using RViz first to check that everything is fine and, then you can analyze the data using a Python or MATLAB script.
 
 
 [realsense-d435]: https://www.intelrealsense.com/depth-camera-d435/

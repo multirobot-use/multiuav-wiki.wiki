@@ -13,20 +13,17 @@ Until now, we have configured communication between machines, but not using the 
 
 
 ### Single ROS master
-This way to make the communication is focused on simple communications with robust networks that may not need any complexity to set everything up properly, let's say the improvised and quickest way to do it.
 
-It consists of having a unique *roscore* running, so one machine is launching the whole infrastructure of ROS and then the others are connected to this *roscore*.
+This method consists of running a single *roscore* node, which implements the ROS master. Thus, a single machine centralized ROS communication infrastructure and other machines need to connect to this *roscore*. 
 
-As mentioned before, the advantage here is that you do not have to run any additional package nor prepare anything except for the macros that we are going to show you right after.
+The advantage is that you do not have to run any additional package except for the macros that we will show later. This is the simplest way to configure ROS communication.
 
 As drawbacks:
-- There is a complete dependency on robust connections
-- It is a centralized architecture, so we insist that depends on robust connections and, in real life, connection losses happen again and again
-- Slower communications between machines: every data has to pass first through the *roscore* (typically the GCS in these cases)
+- There is a high dependency on robust communication links.
+- It is a centralized architecture, so in case of connection losses or failure of the master machine, the whole communication system may fail.
+- Communication between machines could be slower, as every data has to pass first through the same *roscore* (typically on the GCS).
 
-It may seem that this does not have any good thing, but if you plan to make a simple communication between two machines this may be a good solution. The problem is, if there is a connection loss, the system which is not running the *roscore* will be over.
-
-Nevertheless, we show you down below how to make the setup, and it is as simple as adding to *~/.bashrc* or *~/.zshrc*:
+In order to configure a computer to access the ROS master on another one, you have to setup a couple of environment variables, adding them to *~/.bashrc* or *~/.zshrc*:
 
 PC1 (running *roscore*, having as IP: *PC1*):
 
@@ -44,15 +41,16 @@ export ROS_MASTER_URI="http://PC1:11311/"
 
 ![](images/single_roscore.png)
 
-To verify if the whole system is working, you can try to use either *rostopic list* or *rosnode list* in order to check if the systems can see the others and try to either publishing or listening to a topic from the other system.
+To verify if the whole system is working, you can try to use either *rostopic list* or *rosnode list* in order to check if the computers can see each other and try to either publish or listen to a topic from each other.
 
 
 ### Multiple ROS masters
-To communicate with the ROS master, the group uses [*multimaster*][website-multimaster], which is a package we have to install: *multimaster_fkie*. Its proposal is to have a master on each machine and the masters will communicate with each other.
 
-Having multiple *roscores* lets you keep the multi robot system working even in case of failure of connection or whatever as each system is running its own *roscore* (decentralized architecture); each robot has its own logic computed by itself and, depending on the case, does not need anything to be computed in a remote system. This tool is *multimaster* and, comparing to the unique *roscore* method, this is a more complex one to deal with, but having very rewards regarding the robustness, the data flow rate and the efficiency, among others. As drawback, we can say that understanding and running this for the first time may be quite challenging, but not impossible.
+An alternative configuration is using a ROS master on each machine in a distributed manner. Then the different master nodes should communicate between them. This can be done by means of [*multimaster*][website-multimaster], which installs the ROS package *multimaster_fkie* to allow multiple ROS masters.
 
-This procedure is not as simple as the other explained in the previous section. To make this work, we need several steps to be done:
+Having multiple *roscore* lets you keep the multi-robot system working even in case of a connection failure, as each robot runs its own *roscore* (decentralized architecture). This would work as long as the robot does not need to exchange information with other robots. This multimaster method is more complex than a the single-master configuration, but the system is more robust in case of communication losses. 
+
+The procedure to run multimaster is the following:
 
 1. We have to remember that we have already put a static IP for each machine (for the SAME NETWORK) and, now, it is **essential** to make the other machines know with whom each machine is going to be connected. For that, we have to add the IPs of the whole formation in the file */etc/hosts* file (it is very important to open it with *sudo*).
 

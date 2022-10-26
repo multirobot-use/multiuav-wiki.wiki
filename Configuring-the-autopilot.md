@@ -1,4 +1,4 @@
-[**HOME**](Home) » Autopilot configuration
+[**HOME**](Home) » Configuring the autopilot
 
 The autopilot is a hardware component responsible for controlling the UAV motion. We also call autopilot the software running on this device. In our lab, we use typically PixHawk as piece of hardware and PX4 or Ardupilot as piece of software, as these are the most commonly used open-source autopilots. Then we use our library UAL to send high-level commands to the UAV and establish a common interface to operate the vehicle regardless of the autopilot used. If PX4 or Ardupilot are used, the backend implemented in UAL is the one that translates high-level commands to the MAVROS protocol. Our UAL layer is also able to implement SITL (Software In The Loop) simulations by running the actual PX4 software on Gazebo. 
 

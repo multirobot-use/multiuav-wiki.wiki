@@ -1,20 +1,18 @@
 [**HOME**](Home) » Communicating machines with ROS
 
-In this section, we plan to cover the multi-robot communication using ROS (with different machines).
+In this section, we cover multi-robot communication using ROS (with different machines).
 
 ## Previous steps
-If you have followed the recommended steps to set everything up, you should have already prepared the network architecture (using a router either connected to a Ubiquiti antenna or not). Make sure that the whole systems are connected to the same network using static IP for this network and verify it by using ping and trying to connect to the systems via SSH.
+If you have followed the previous steps in the wiki, you should have already your network configured (using a router where all robots are connected). Make sure that all computers are connected to the same network using static IPs and verify that they can ping each other and they are accessible via SSH.
 
-**CAUTION**: if several devices are connected to the network, it may happen that the network is over its limits in terms of bandwidth (saturated), so the connection will not be as fine as desired and, in some cases, it may even don't work. As a suggestion, we recommend you to install an app into your mobile phone to verify the network status in terms of traffic density because you are able to change the channels of the network in case it is necessary.
-
-
-## Setting the ROS communications
-Until now, we have verified the communications between machines, but not using the ROS framework. Dealing with this might be challenging and you may get stuck several times until you finally understand the steps to do to make it work.
-
-In order to do the communication between different systems running ROS, there are two ways to do it: having a unique/single *roscore* or having multiple *roscore*.
+**CAUTION**: if multiple devices are connected to the same network, it may happen that bandwidth of the selected channel gets saturated. If you experience network issues, try to check different channels for wireless communication. We recommend you installing an app in your mobile phone to monitor traffic in the different wireless channels and to check out whether there are external devices using the same channel.
 
 
-### Single roscore
+## Configuring ROS communication
+Until now, we have configured communication between machines, but not using the ROS framework. In order to communicate multiple computers via ROS, there are additional steps. We are going to describe two options: having a single ROS master (*roscore*) or having multiple masters.
+
+
+### Single ROS master
 This way to make the communication is focused on simple communications with robust networks that may not need any complexity to set everything up properly, let's say the improvised and quickest way to do it.
 
 It consists of having a unique *roscore* running, so one machine is launching the whole infrastructure of ROS and then the others are connected to this *roscore*.
@@ -49,7 +47,7 @@ export ROS_MASTER_URI="http://PC1:11311/"
 To verify if the whole system is working, you can try to use either *rostopic list* or *rosnode list* in order to check if the systems can see the others and try to either publishing or listening to a topic from the other system.
 
 
-### Multiple roscores
+### Multiple ROS masters
 To communicate with the ROS master, the group uses [*multimaster*][website-multimaster], which is a package we have to install: *multimaster_fkie*. Its proposal is to have a master on each machine and the masters will communicate with each other.
 
 Having multiple *roscores* lets you keep the multi robot system working even in case of failure of connection or whatever as each system is running its own *roscore* (decentralized architecture); each robot has its own logic computed by itself and, depending on the case, does not need anything to be computed in a remote system. This tool is *multimaster* and, comparing to the unique *roscore* method, this is a more complex one to deal with, but having very rewards regarding the robustness, the data flow rate and the efficiency, among others. As drawback, we can say that understanding and running this for the first time may be quite challenging, but not impossible.

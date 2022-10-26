@@ -82,11 +82,9 @@ PCn (considering you have sourced a variable called *UAV_ID* for distributed exe
 ```
 
 
-Check out this [example][example-multimaster-execution], including the shell file that sets up the correct values for the environment variables and allows broadcasting and IP forwarding. The original multimaster launch file is located in [MBZIRC2020][website-mbzirc].
+Check out this [example][example-multimaster-execution], including the shell file that sets up the correct values for the environment variables and allows broadcasting and IP forwarding.
 
-After launching everything, you can use either *rosnode list* or *rostopic list* to verify if machines can see each other, or try to publish on a topic in one machine and listen to it in another.
-
-Once you have verified that this is working, you can also try to launch your project *in simulation*, running in the GCS a Gazebo simulation and simulating the UAV side on board each UAV machine. If this works, communication should be ready for the real experiments as well.
+After launching everything, you can use either *rosnode list* or *rostopic list* to verify if machines can see each other, or try to publish on a topic in one machine and listen to it in another. Once you have verified that this is working, you can also try to launch your project *in simulation*, running in the GCS a Gazebo simulation and simulating the UAV side on board each UAV machine. If this works, communication should be ready for the real experiments as well.
 
 Finally, we suggest you preparing the launch files to execute the whole system with one click by using *tmuxinator* and shell files. We leave you here an [example][example-distributed-execution] to execute the whole system in a distributed way. The files to be executed are the shell files. Remember that you will need execution permission for those files:
 
@@ -99,6 +97,5 @@ sudo chmod +x file_name.sh
 
 [multimaster-tutorial]: http://wiki.ros.org/multimaster_fkie/Tutorials/Setup%20a%20ROS%20master%20synchronization
 [website-multimaster]: http://wiki.ros.org/multimaster_fkie
-[website-mbzirc]: https://github.com/grvcTeam/mbzirc2020
 [example-multimaster-execution]: https://github.com/grvcTeam/multiuav_wiki/tree/main/communicating_machines_with_ros
 [example-distributed-execution]: https://github.com/grvcTeam/multiuav_wiki/tree/main/communicating_machines_with_ros/distributed_execution

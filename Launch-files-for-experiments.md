@@ -25,11 +25,11 @@ Finally, these steps were to prepare the launch file for the camera, but you may
 
 
 ## RTK antenna
-If you need more accurate positioning, you will need an RTK antenna (transmitter) connected to your GCS (via USB) and an RTK antenna (receiver) connected to each drone, all of this with the sky clear: no ceilings nor anything that can interfere with getting the GPS positions. It is very important to say that the corrections last a while to get fine, so you will need to get the whole thing connected a good time before launching everything in case you need very accurate measurements of the position.
+If you need highly accurate positioning for the UAVs, you may need an RTK GPS. For that, an RTK base station is connected to your GCS (via USB) to receive RTK corrections, and the RTK GPS on board each UAV will use these corrections for more accurate positioning. Once the RTK corrections are properly integrated, the status of the autopilot GPS will switch to *RTK_FLOAT* or *RTK_FIXED*. This may take a while, mainly the first time you locate the RTK base station. Make sure you place the station in the same position during the whole experiment, so that RTK integration does not need to be repeated, and make also sure that this is a place with good sky visibility. 
 
-Now, we show you a [launch file][rtk-launchfile] from *grvc-utils* to get everything done and, we insist, this has to be launched with the RTK transmitter antenna connected to the GCS. The corrections are sent to a topic called */rtcm_stream*, so in MAVROS launch you need to specify the name of the topic of the corrections using the parameter *rtcm_topic*.
+If you fly a single UAV in your experiment, you could send RTK corrections to the UAV via the telemetry link. See an [tutorial][ardupilot-rtk] to configure Ardupilot to do so. If you have multiple UAVs, you need to broadcast RTK corrections for all of them. You could run this [launch file][rtk-launchfile] from *grvc-utils* on the GCS to do that. With this ROS node, RTK corrections are read and publish on a ROS topic called */rtcm_stream*. In MAVROS launch file of each UAV, you need to specify the name of the topic with the RTK corrections using the parameter *rtcm_topic*.
 
-**NOTES**: it is very important to have the parameter *is_here_gps* set to *false*. In addition, make sure that the drones that have the RTK receiver antennas get the corrections.
+**NOTE**: it is very important to have the parameter *is_here_gps* set to *false*. 
 
 
 ## MAVROS
@@ -78,6 +78,7 @@ We leave [here][rosbag-launchfile] an example of rosbag recorder with a launch f
 [realsense-github]: https://github.com/IntelRealSense/realsense-ros/
 [realsense-launchfile]: https://github.com/grvcTeam/multiuav_wiki/blob/main/launch/realsense.launch
 [camera-viewer-launchfile]: https://github.com/grvcTeam/multiuav_wiki/blob/main/launch/camera_experiment.launch
+[ardupilot-rtk]: https://www.ardusimple.com/send-rtk-base-station-corrections-to-ardupilot-with-missionplanner-qgroundcontrol-and-mavproxy
 [rtk-launchfile]: https://github.com/grvcTeam/grvc-utils/blob/master/rtkbasestation/launch/rtkbase.launch
 [mavros-exp-launchfile]: https://github.com/grvcTeam/grvc-ual/blob/master/ual_backend_mavros/launch/server.launch
 [mavros-sim-launchfile]: https://github.com/grvcTeam/grvc-ual/blob/master/ual_backend_mavros/launch/simulation.launch

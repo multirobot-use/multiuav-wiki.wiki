@@ -52,11 +52,11 @@ Having multiple *roscore* lets you keep the multi-robot system working even in c
 
 The procedure to run multimaster is the following:
 
-1. We have to remember that we have already put a static IP for each machine (for the SAME NETWORK) and, now, it is **essential** to make the other machines know with whom each machine is going to be connected. For that, we have to add the IPs of the whole formation in the file */etc/hosts* file (it is very important to open it with *sudo*).
+1. If not already done, it is **essential** to make sure that the */etc/hosts* file is properly filled in on each machine with the IPs of all the computers in the team.
 
 ![](images/etc_hosts.png)
 
-2. We have to set the environmental variables up in *~/.bashrc* or *~/.zshrc* depending on the shell that you are using in each machine. We suggest you to use the same shell, no matter which of them, just to avoid future problems with the shell installation scripts and so. As it was said before, with *multimaster* each machine is independent and they have their own roscore, so the IP that will appear in each machine is their corresponding one (and we suggest you to put it explicitly):
+2. You also have to set a few environment variables in *~/.bashrc* or *~/.zshrc* (depending on the shell that you are using) in each machine. It is recommended using the same shell across machines, just to avoid future problems with the shell installation scripts. With *multimaster*, each machine runs its own ROS master, so the corresponding environment variable will point to itself:
 
 PCn (running *roscore*, having as IP: *PCn*):
 
@@ -66,15 +66,15 @@ export ROS_MASTER_URI="http://PCn:11311/"
 export ROS_HOSTNAME="PCn"
 ```
 
-Here, we leave you a scheme to understand better what we are referring:
+Here, we leave you a scheme to understand better what we are referring to:
 
 ![](images/multiple_roscores.png)
 
-3. We must set the network settings **in each machine** for IP forwarding and ignoring the broadcast, see the section 2.1 of [this link][multimaster-tutorial]. Take into account that these changes are temporary. If you reboot your PC, it will be undone.
+3. You must set the network settings **in each machine** for IP forwarding and broadcast ignoring, see the Section 2.1 of [this link][multimaster-tutorial]. Take into account that these changes are temporary. If you reboot your PC, they will be reverted.
 
-As a last step, we have to prepare a launch file where we can configure the multicast and start the multimaster node itself. In addition, we suggest you to launch each multimaster with a namespace in order to avoid nodes with the same name that may interfere with the correct functioning of the system, even having node failures. In order to do so, just pust __ns:="*prefix*" at the end of the launch file. So, for launching:
+4. You should prepare a launch file where you can configure the multicast and start the multimaster node itself. Moreover, we suggest you launching each multimaster within a namespace in order to avoid nodes with the same name that may interfere with the correct functioning of the system. In order to do so, just add __ns:="*prefix*" at the end of the launch command. Thus, for launching:
 
-PCn (considering you have sourced a variable called *UAV_ID* for distributed executions):
+PCn (considering you have sourced a variable called *UAV_ID* for distributed execution):
 
 ```
 (terminal 1)  roscore
@@ -82,16 +82,13 @@ PCn (considering you have sourced a variable called *UAV_ID* for distributed exe
 ```
 
 
+Check out this [example][example-multimaster-execution], including the shell file that sets up the correct values for the environment variables and allows broadcasting and IP forwarding. The original multimaster launch file is located in [MBZIRC2020][website-mbzirc].
 
-Check out this [example][example-multimaster-execution] that we leave you here, including the shell file that executes the previous the environmental variables and set them up to the correct values to allow broadcast and the IP forwarding; and making reference to [MBZIRC2020][website-mbzirc] where the original launch file for multimaster was located.
+After launching everything, you can use either *rosnode list* or *rostopic list* to verify if machines can see each other, or try to publish on a topic in one machine and listen to it in another.
 
-In theory, the launch file should not be touched to make everything work. As it is in the file we showed should be enough to work.
+Once you have verified that this is working, you can also try to launch your project *in simulation*, running in the GCS a Gazebo simulation and simulating the UAV side on board each UAV machine. If this works, communication should be ready for the real experiments as well.
 
-You can try to do either *rosnode list* or *rostopic list* to verify if each machine sees the others' nodes, even try to publish on a topic with one machine and try to listen to it in another.
-
-Once you have verified that this is working, you can try to launch your project *in simulation* running in the GCS for instance the Gazebo world (the simulation environment itself); and simulate the drones with each on-board machine. If you accomplish this, the communication stuff is ready for the real experiments as well.
-
-As a debug tool of your project executed in a distributed way and for the communications, what you have done here is a good point. We suggest you to prepare the launch files that can execute the whole system with one click by using *tmuxinator* and shell files, so that you can almost recycle the whole thing for the experimental side. We leave you here an [example][example-distributed-execution] to execute the whole system in a distributed way. The files that you have to execute are the shell files that, remember you will need permissions to allow the execution. For that:
+Finally, we suggest you preparing the launch files to execute the whole system with one click by using *tmuxinator* and shell files. We leave you here an [example][example-distributed-execution] to execute the whole system in a distributed way. The files to be executed are the shell files. Remember that you will need execution permission for those files:
 
 ```
 sudo chmod +x file_name.sh

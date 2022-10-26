@@ -4,7 +4,7 @@ The autopilot is a hardware component responsible for controlling the UAV motion
 
 Before flying a UAV, the autopilot needs to be configured. There are multiple flight parameters that need to be set up depending on the autopilot itself. Here, we summarize the main parameters to check for PX4 and Ardupilot. For a detailed guide about autopilot configuration, see XXXX.
 
-TBD: Talk about tools for autopilot configuration: QGroundControl or MissionPlanner. Add links, say if they are open source, what is the main difference?
+TODO: Talk about tools for autopilot configuration: QGroundControl or MissionPlanner. Add links, say if they are open source, what is the main difference? Talk about configuration of the radio? 
 
 ## PX4
 :construction: TBD

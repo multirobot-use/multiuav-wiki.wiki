@@ -29,4 +29,4 @@ It is a good practice to have distributed launch files instead of one with all t
 [website-utils]: https://github.com/grvcTeam/grvc-utils/
 [website-ros]: https://www.ros.org/
 [website-mbzirc]: https://github.com/grvcTeam/mbzirc2020
-[shell-installation-file]: https://github.com/multirobot-use/multirobot-wiki/blob/master/preparing_your_project/installation_file_example.sh
+[shell-installation-file]: https://github.com/multirobot-use/multiuav-wiki/blob/master/preparing_your_project/installation_file_example.sh

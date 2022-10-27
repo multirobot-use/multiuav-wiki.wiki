@@ -97,5 +97,5 @@ sudo chmod +x file_name.sh
 
 [multimaster-tutorial]: http://wiki.ros.org/multimaster_fkie/Tutorials/Setup%20a%20ROS%20master%20synchronization
 [website-multimaster]: http://wiki.ros.org/multimaster_fkie
-[example-multimaster-execution]: https://github.com/grvcTeam/multiuav_wiki/tree/main/communicating_machines_with_ros
-[example-distributed-execution]: https://github.com/grvcTeam/multiuav_wiki/tree/main/communicating_machines_with_ros/distributed_execution
+[example-multimaster-execution]: https://github.com/multirobot-use/multirobot-wiki/tree/master/communicating_machines_with_ros
+[example-distributed-execution]: https://github.com/multirobot-use/multirobot-wiki/tree/master/communicating_machines_with_ros/distributed_execution

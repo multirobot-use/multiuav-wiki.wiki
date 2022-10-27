@@ -73,8 +73,8 @@ Check [here][rosbag-launchfile] an example of a rosbag recorder with a launch fi
 [realsense-d435]: https://www.intelrealsense.com/depth-camera-d435/
 [realsense-d455]: https://www.intelrealsense.com/depth-camera-d455/
 [realsense-github]: https://github.com/IntelRealSense/realsense-ros/
-[realsense-launchfile]: https://github.com/grvcTeam/multiuav_wiki/blob/main/launch/realsense.launch
-[camera-viewer-launchfile]: https://github.com/grvcTeam/multiuav_wiki/blob/main/launch/camera_experiment.launch
+[realsense-launchfile]: https://github.com/multirobot-use/multirobot-wiki/blob/master/launch/realsense.launch
+[camera-viewer-launchfile]: https://github.com/multirobot-use/multirobot-wiki/blob/master/launch/camera_experiment.launch
 [ardupilot-rtk]: https://www.ardusimple.com/send-rtk-base-station-corrections-to-ardupilot-with-missionplanner-qgroundcontrol-and-mavproxy
 [rtk-launchfile]: https://github.com/grvcTeam/grvc-utils/blob/master/rtkbasestation/launch/rtkbase.launch
 [mavros-exp-launchfile]: https://github.com/grvcTeam/grvc-ual/blob/master/ual_backend_mavros/launch/server.launch
@@ -82,9 +82,9 @@ Check [here][rosbag-launchfile] an example of a rosbag recorder with a launch fi
 [ual-exp-launchfile]: https://github.com/multirobot-use/multirobot-wiki/blob/master/launch/ual_experiment.launch
 [ual-sim-launchfile]: https://github.com/grvcTeam/grvc-ual/blob/master/ual_backend_mavros/launch/simulation.launch
 [ual-teleop-keyboard]: https://github.com/grvcTeam/grvc-ual/blob/master/ual_teleop/scripts/key_teleop.py
-[multimaster-launchfile]: https://github.com/grvcTeam/multiuav_wiki/blob/main/launch/multimaster.launch
-[rosbag-launchfile]: https://github.com/grvcTeam/multiuav_wiki/blob/main/launch/rosbag_recorder_experiment.launch
-[permission-camera-file]: https://github.com/grvcTeam/multiuav_wiki/blob/main/others/99-realsense-libusb.rules
+[multimaster-launchfile]: https://github.com/multirobot-use/multirobot-wiki/blob/master/launch/multimaster.launch
+[rosbag-launchfile]: https://github.com/multirobot-use/multirobot-wiki/blob/master/launch/rosbag_recorder_experiment.launch
+[permission-camera-file]: https://github.com/multirobot-use/multirobot-wiki/blob/master/others/99-realsense-libusb.rules
 [multiple-ros-masters-wiki]: https://github.com/grvcTeam/multiuav_wiki/wiki/Communicating-machines-with-ROS#multiple-ros-masters
 [google-maps]: https://www.google.es/maps/?hl=en
 [geo-xyz-transformation-library]: https://github.com/grvcTeam/grvc-utils/blob/master/mission_lib/include/geographic_to_cartesian.h

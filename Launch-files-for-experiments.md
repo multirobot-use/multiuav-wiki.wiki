@@ -85,7 +85,7 @@ Check [here][rosbag-launchfile] an example of a rosbag recorder with a launch fi
 [multimaster-launchfile]: https://github.com/multirobot-use/multirobot-wiki/blob/master/launch/multimaster.launch
 [rosbag-launchfile]: https://github.com/multirobot-use/multirobot-wiki/blob/master/launch/rosbag_recorder_experiment.launch
 [permission-camera-file]: https://github.com/multirobot-use/multirobot-wiki/blob/master/others/99-realsense-libusb.rules
-[multiple-ros-masters-wiki]: https://github.com/multirobot-use/multirobot_wiki/wiki/Communicating-machines-with-ROS#multiple-ros-masters
+[multiple-ros-masters-wiki]: https://github.com/multirobot-use/multirobot-wiki/wiki/Communicating-machines-with-ROS#multiple-ros-masters
 [google-maps]: https://www.google.es/maps/?hl=en
 [geo-xyz-transformation-library]: https://github.com/grvcTeam/grvc-utils/blob/master/mission_lib/include/geographic_to_cartesian.h
 [geo-xyz-transformation-source]: https://github.com/grvcTeam/grvc-utils/blob/master/mission_lib/src/geographic_to_cartesian.cpp

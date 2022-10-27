@@ -7,7 +7,7 @@ We recommend you **following this wiki** step-by-step taking into account the **
 3. [Useful tools](Useful-tools), in which we detail useful software that you should be familiar with
 4. [Preparing the on-board computer](On-board-computer), in which we guide you to set up the PC on board each UAV and give some tips to avoid unforeseen issues
 5. [Preparing your own ROS project](Preparing-your-own-ROS-project), in which we give you details and tips to launch your ROS-based project
-6. [Configuring the autopilot](Autopilot), in which we tell you how to configure the whole autopilot system
+6. [Configuring the autopilot](Configuring-the-autopilot), in which we tell you how to configure the whole autopilot system
 7. [Communicating machines with ROS](Communicating-machines-with-ROS), in which we describe how to configure the system for communication between machines using ROS
 8. [Launch files for experiments](Launch-files-for-experiments), in which we give you some examples of the necessary launch files to manage all the hardware/software required for the experiment 
 

@@ -3,7 +3,7 @@ Welcome to the **Multi-UAV wiki**. In this wiki, we explain in detail how to pre
 We recommend you **following this wiki** step-by-step taking into account the **order in the sidebar**:
 
 1. [Introduction](Introduction), in which we make a brief introduction about the content of the wiki
-2. [Required materials](Required-materials), in which we talk about the essential stuff you need to run the experiments
+2. [Required material](Required-material), in which we talk about the essential stuff you need to run the experiments
 3. [Necessary tools](Necessary-tools), in which we detail useful software that you should be familiar with
 4. [Preparing the on-board computer](On-board-computer), in which we guide you to set up the PC on board each UAV and give some tips to avoid unforeseen issues
 5. [Preparing your own ROS project](Preparing-your-own-ROS-project), in which we give you details and tips to launch your ROS-based project

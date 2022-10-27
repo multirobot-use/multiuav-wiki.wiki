@@ -1,10 +1,10 @@
 [**HOME**](Home) » Introduction
 
-In this wiki, we are introducing a way to launch multi robot systems in which we try to not have a unique roscore, but having a roscore for each system, so that, if the communication between robot fails anytime, each robot has its own autonomy. This is possible due to [*multimaster*][website-multimaster], which allows us to manage a multimaster network, go into the link to more details about *multimaster*.
+In this wiki, we describe the setup to launch a multi-UAV team with a ROS-based system for field experiments. Instead of having a single ROS master as a centralized resource, we use [*multimaster*][website-multimaster], which allows us to manage a communication network with multiple masters, so that the team can keep its autonomy after a communication failure. Go to the corresponding link to learn more details about *multimaster*. 
 
-To launch the robots, we are going to use the **GRVC** Lab developed system as an abstraction layer: [*grvc-ual*][website-ual]; and the additional packages coming from [*grvc-utils*][website-utils].
+Besides, to launch our multi-UAV system, we use UAL, a ROS library developed by the **GRVC** Lab at the University of Seville that acts as an abstraction layer for autopilot interfacing: [*grvc-ual*][website-ual]; and the additional auxiliar packages coming from [*grvc-utils*][website-utils].
 
-&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;Next section: [**Required materials**](Required-materials)
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;Next section: [**Required material**](Required-material)
 
 [website-ual]: https://github.com/grvcTeam/grvc-ual/
 [website-utils]: https://github.com/grvcTeam/grvc-utils/

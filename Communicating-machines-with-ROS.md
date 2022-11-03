@@ -20,8 +20,7 @@ The advantage is that you do not have to run any additional package except for t
 
 As drawbacks:
 - There is a high dependency on robust communication links.
-- It is a centralized architecture, so in case of connection losses or failure of the master machine, the whole communication system may fail.
-- Communication between machines could be slower, as every data has to pass first through the same *roscore* (typically on the GCS).
+- It is a centralized architecture, so in case of connection losses or failure of the master machine, the whole communication system may fail. The master acts as a name server and needs to be used to establish any connection between processes. 
 
 In order to configure a computer to access the ROS master on another one, you have to setup a couple of environment variables, adding them to *~/.bashrc* or *~/.zshrc*:
 

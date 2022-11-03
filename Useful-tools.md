@@ -35,7 +35,7 @@ Ubiquiti is an american company which manufactures products related to wireless 
 
 In the case of our lab, we are using an Ubiquiti wireless device in order to have a more robust and stable connection, as well as having more range in the connection. This is advisable, as native wireless antennas on Intel NUCs provide quite limited range.
 
-From the side of the *router*, a Ubiquiti transmitter is connected to the router through an Ethernet cable. From the side of the UAVs, each one needs an Ubiquiti receiver which is connected to the on-board PC through another Ethernet cable.
+From the side of the *router*, a Ubiquiti transmitter is connected to the router through an Ethernet cable. We recommend you having wired network connections on the ground and deactivating the WiFi of the router on the ground, to minimize possible interferences. From the side of the UAVs, each one needs an Ubiquiti receiver which is connected to the on-board PC through another Ethernet cable. Each Ubiquiti devices needs a configuration file to setup the main parameters of the connection. We configure them in *bridge* mode, so that they use the same IP subnetwork than the rest of the system.
  
 **NOTE**: in our setup, the router on the Ground Station is connected to a preconfigured RaspberryPi, in which you have some stickers attached to it which gives you the information to configure a mobile as an access point to spread Internet to the systems that are connected to the Ubiquiti.
 

@@ -41,7 +41,7 @@ After executing MAVROS, make sure that the node exists and the topics are being 
 
 
 ## UAL
-In case that you are using UAL, you will have to launch it on each UAV. [Here][ual-sim-launchfile], we show you an example of an UAL launch file for simulation and right [here][ual-exp-launchfile] a launch file for real experiments. Check that UAL is corretly working, this happens when the message "*UAVx* is ready!" shows up. This will happen if UAL receives the GPS information from MAVROS. 
+In case that you are using UAL, you will have to launch it on each UAV. [Here][ual-sim-launchfile], we show you an example of an UAL launch file for simulation and right [here][ual-exp-launchfile] a launch file for real experiments. We recommend you creating your own local copies of the launch files, as you will have to change parameters for your specific configuration. Check that UAL is corretly working, this happens when the message "*UAVx* is ready!" shows up. This will happen if UAL receives the GPS information from MAVROS. 
 
 A relevant detail in UAL is the *home_pose* param. When UAL is launched, the UAV (wherever it is placed) will think that it starts in that *home_pose* position, so be careful with this parameter. Select a take-off position for each UAV that is easily measurable, mark in on the ground, and start UAVs always from that same position. Take into account that those positions do not need to be the same as in simulation.
 

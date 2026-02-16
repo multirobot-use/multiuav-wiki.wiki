@@ -31,3 +31,5 @@
     * [Multimaster](https://github.com/multirobot-use/multiuav-wiki/wiki/Launch-files-for-experiments#multimaster)
     * [Project itself](https://github.com/multirobot-use/multiuav-wiki/wiki/Launch-files-for-experiments#project-itself)
     * [Rosbag recorder](https://github.com/multirobot-use/multiuav-wiki/wiki/Launch-files-for-experiments#rosbag-recorder)
+
+- [Inventory](Inventory)

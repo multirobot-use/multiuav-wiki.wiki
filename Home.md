@@ -1,4 +1,4 @@
-Welcome to the **Multi-UAV wiki**. In this wiki, we explain in detail how to prepare your multi-UAV team to run field experiments. This documentation has been written by the **Multi-Robot Lab** at the University of Seville (Spain), and the setup is done using our ROS-based system for multi-UAV purposes.
+Welcome to the **Multi-UAV wiki**. In this wiki, we explain in detail how to prepare your multi-UAV team to run field experiments. This documentation has been written by the **MACS (Multi-robot & Control Systems** group at the University of Seville (Spain), and the setup is done using our ROS-based system for multi-UAV purposes.
 
 We recommend you **following this wiki** step-by-step taking into account the **order in the sidebar**:
 
@@ -20,15 +20,13 @@ It is important to mention that our system configuration is based on our library
 
 [*grvc-utils*][website-utils] should be working on any version of Ubuntu greater than 16.04.
 
-## Questions or need help?
+## Contact
 
 If you need any help, please contact us.
 
-Main author and maintainer: Damián Pérez. Contact info: 
+Maintainer: Jesús Capitán. Contact info: 
 
-:e-mail: damperez@us.es || damianperez8@gmail.com
-
-[![Linkedin](https://i.stack.imgur.com/gVE0j.png) LinkedIn](https://www.linkedin.com/in/damianjesusperezmorales/) &nbsp;
+:e-mail: jcapitan@us.es
 
 [website-ual]: https://github.com/grvcTeam/grvc-ual/
 [website-utils]: https://github.com/grvcTeam/grvc-utils/
